@@ -6,6 +6,8 @@ Game khám phá vũ trụ 3D bằng tiếng Việt, chạy ngay trên trình duy
 
 - Đáp xuống 36 hành tinh và mặt trăng, đào vật liệu, dựng căn cứ, trồng trọt, sản xuất, mời dân cư tới ở.
 - Vào bên trong Trạm Vũ trụ Quốc tế, bay lơ lửng qua chín khoang và vòm kính Cupola, xem 12 thí nghiệm và nếp sống trên trạm.
+- Nhặt rác trên mọi hành tinh, bỏ đúng ngăn, rồi vào khu tái chế điều khiển cẩu gắp, phân loại trên băng chuyền, ép kiện, nấu thủy tinh, in 3D và ủ phân.
+- Vào xưởng năng lượng, mỗi thế giới một nguồn riêng: phân hạch, địa nhiệt, thủy triều, gió, nhiệt mặt trời hoặc mêtan; khởi động tua bin, thử hồ quang, thay ô pin và giữ lưới điện ở 50 Hz.
 - Tự thiết kế tối đa ba hành tinh riêng: đất, nước, bầu trời, cây, thú, trọng lực, kỳ quan. Chép mã thiết kế gửi cho bạn bè.
 - Chơi cùng người thật: gặp nhau trên cùng hành tinh, trò chuyện, kết bạn, nhắn tin, tặng quà, đua vòng sáng, nhặt sao, ghé hành tinh của nhau và đóng dấu lưu bút.
 
@@ -57,6 +59,8 @@ Các tệp `.js` nạp theo thứ tự trong `index.html` và dùng chung một 
 | `town.js` | Nhịp sống khu dân cư, trung tâm nghiên cứu, công trình chung |
 | `tech.js` | Trạm thí nghiệm, trạm năng lượng, xưởng công nghiệp, trạm nổi trên hành tinh khí, tàu dò khí quyển |
 | `orbit.js` | Bên trong Trạm Vũ trụ Quốc tế |
+| `waste.js` | Rác, thùng phân loại, robot gom rác, khu tái chế và xưởng năng lượng nhìn từ ngoài |
+| `hall.js` | Bên trong khu tái chế và xưởng năng lượng, 13 trạm thao tác |
 | `base.js`, `civ*.js`, `home.js`, `room.js`, `use.js` | Căn cứ, sản xuất, văn hóa, nhà ở, đồ dùng |
 | `play.js`, `flight.js`, `mission.js`, `mini.js`, `quest.js` | Điều khiển, bay, nhiệm vụ, hành trình |
 | `make.js`, `wonder.js` | Tự thiết kế hành tinh, kỳ quan |

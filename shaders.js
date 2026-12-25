@@ -97,7 +97,7 @@ const SHFN=`uniform sampler2D shm;uniform mat4 shM;uniform float shOn;
 float shd(vec3 w){if(shOn<.01)return 1.;vec4 q=shM*vec4(w,1.);vec3 p=q.xyz/q.w;vec2 e=abs(p.xy-.5);float ed=smoothstep(.5,.4,max(e.x,e.y));if(ed<=0.||p.z>1.)return 1.;float a=0.;vec2 g=p.xy/.0013-.5,f=fract(g);g=floor(g);for(int i=0;i<3;i++)for(int j=0;j<3;j++){vec4 d=texture2D(shm,(g+vec2(float(i),float(j)))*.0013);vec2 k=vec2(i==0?1.-f.x:i==1?1.:f.x,j==0?1.-f.y:j==1?1.:f.y);a+=k.x*k.y*step(p.z-.002,dot(d,vec4(5.9371815e-8,1.5199185e-5,3.8909912e-3,.99609375)));}return 1.-(1.-a*.25)*ed*shOn;}`;
 const GROUND={v:`varying vec3 P,N;varying float H;uniform float t,wave,curve,yo;`+NOISE+`void main(){vec4 q=vec4(position,1.);vec3 n=normal;
 #ifdef USE_INSTANCING
-q=instanceMatrix*q;n=mat3(instanceMatrix)*n;
+q=instanceMatrix*q;mat3 im=mat3(instanceMatrix);/* co giãn lệch trục: pháp tuyến phải chia cho bình phương tỉ lệ, nếu không đá dẹt bị kéo vân */n=im*(n/max(vec3(dot(im[0],im[0]),dot(im[1],im[1]),dot(im[2],im[2])),vec3(1e-6)));
 #endif
 if(wave>0.){float e=1.5;vec2 z=q.xz*.022+vec2(t*.035,0.);float a=fb2(z),b=fb2(z+vec2(e*.022,0.)),c=fb2(z+vec2(0.,e*.022));q.y+=(a-.5)*wave;n=normalize(vec3(-(b-a)*wave/e,1.,-(c-a)*wave/e)+n*.3);}
 H=q.y;q.y+=yo;P=q.xyz;float d=max(0.,length(q.xz)-(wave>0.?0.:170.));q.y-=d*d*curve;N=n;gl_Position=projectionMatrix*viewMatrix*q;}`,

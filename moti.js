@@ -48,7 +48,7 @@ function suitGait(r,g,jc,o={}){const b=r.bones,B=n=>b[n].rotation,L1=.3625,L2=.3
   if(still>1&&!S.g&&(gz-=dt)<0){gz=6+rnd()*10;const L=FIDK.filter(k=>(!FID[k][1]||SK.cl)&&k!=S.gl);S.g=S.gl=L[floor(rnd()*L.length)];S.gt=0}if(S.g){S.gt+=dt;if(!still)S.gx=1;S.gw=clamp((S.gw||0)+(S.gx||S.gt>FID[S.g][0]?-dt/.4:dt/.5),0,1);if(S.gw<=0){S.g=null;S.gx=0}}
   const lift=.035+.2*run+.05*lo*rn,cb=cos((ph-be/2)*TAU*2),bob=mix(cb*.021,-cb*(.03+.028*run+lo*.07),rn);
   const F=[0,1].map(i=>footAt(ph+i*.5,be,T,lift,run));for(const i of[0,1]){if(F[i].st&&!S.ps[i]&&w>.4&&!fly){C_.ev++;C_.ef=i;C_.ft=T/2}S.ps[i]=F[i].st}const hy=mix(-.02-.01*sst(.6,1.6,sp),-.082-.03*run,rn)+bob,ds=F[0].s-F[1].s,df=F[0].f-F[1].f;
-  const py=hy*w+(-.013+br*.002-abs(S.sw)*.004)*wi+S.y-se*.42-(md.m*.12+cr)*(1-se),px=ds*.034*w*(1-rn*.65)*SK.so+S.sw*.034*wi,pz=-.02+sb*.03+cr*.42*(1-se)*(1-S.kn);
+  const py=hy*w+(-.013+(SK.cl?.007:0)+br*.002-abs(S.sw)*.004)*wi+S.y-se*.42-(md.m*.12+cr)*(1-se),px=ds*.034*w*(1-rn*.65)*SK.so+S.sw*.034*wi,pz=-.02+sb*.03+cr*.42*(1-se)*(1-S.kn);
   /* hông: phía chân đưa tới trước thì xoay tới, phía không trụ thì hạ thấp */
   const yaw=df*.17*w*(1-.35*rn)+S.tr*.35*wi,rol=ds*.05*w*(1-.5*rn)+S.sw*.05*wh;
   r.root.position.set(px,0,0);b[0].position.set(0,.93+py,pz);B(0).set(-(.02+.06*run)*w-md.m*.1-sb*.12+S.vl*.35*se,yaw,rol);
