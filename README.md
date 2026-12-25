@@ -5,8 +5,8 @@ Game khám phá vũ trụ 3D bằng tiếng Việt, chạy ngay trên trình duy
 ![Căn cứ trên hành tinh mới](thumb.jpg)
 
 - Đáp xuống 36 hành tinh và mặt trăng, đào vật liệu, dựng căn cứ, trồng trọt, sản xuất, mời dân cư tới ở.
-- Tự thiết kế tối đa ba hành tinh riêng: đất, nước, bầu trời, cây, thú, trọng lực.
-- Chơi cùng người thật: gặp nhau trên cùng hành tinh, trò chuyện, kết bạn, nhắn tin, tặng quà, ghé hành tinh của nhau.
+- Tự thiết kế tối đa ba hành tinh riêng: đất, nước, bầu trời, cây, thú, trọng lực, kỳ quan. Chép mã thiết kế gửi cho bạn bè.
+- Chơi cùng người thật: gặp nhau trên cùng hành tinh, trò chuyện, kết bạn, nhắn tin, tặng quà, đua vòng sáng, nhặt sao, ghé hành tinh của nhau và đóng dấu lưu bút.
 
 ## Chơi một mình
 
@@ -55,8 +55,9 @@ Các tệp `.js` nạp theo thứ tự trong `index.html` và dùng chung một 
 | `life.js`, `fauna.js`, `people.js` | Dáng đi, sinh vật, con người |
 | `base.js`, `civ*.js`, `home.js`, `room.js`, `use.js` | Căn cứ, sản xuất, văn hóa, nhà ở, đồ dùng |
 | `play.js`, `flight.js`, `mission.js`, `mini.js`, `quest.js` | Điều khiển, bay, nhiệm vụ, hành trình |
-| `make.js` | Tự thiết kế hành tinh |
+| `make.js`, `wonder.js` | Tự thiết kế hành tinh, kỳ quan |
 | `net.js`, `social.js` | Gặp nhau, kết bạn, nhắn tin |
+| `fun.js`, `park.js` | Đường đua, nhặt sao, cử chỉ, lưu bút, sân khấu, sự kiện |
 | `save.js`, `vault.js` | Lưu, đồng bộ, khôi phục |
 
 ## Nguồn và giấy phép
