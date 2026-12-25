@@ -5,6 +5,7 @@ Game khám phá vũ trụ 3D bằng tiếng Việt, chạy ngay trên trình duy
 ![Căn cứ trên hành tinh mới](thumb.jpg)
 
 - Đáp xuống 36 hành tinh và mặt trăng, đào vật liệu, dựng căn cứ, trồng trọt, sản xuất, mời dân cư tới ở.
+- Bơi, lặn, ngắm rạn và các loài cá, dựng công trình dưới nước trên những thế giới có biển.
 - Vào bên trong Trạm Vũ trụ Quốc tế, bay lơ lửng qua chín khoang và vòm kính Cupola, xem 12 thí nghiệm và nếp sống trên trạm.
 - Nhặt rác trên mọi hành tinh, bỏ đúng ngăn, rồi vào khu tái chế điều khiển cẩu gắp, phân loại trên băng chuyền, ép kiện, nấu thủy tinh, in 3D và ủ phân.
 - Vào xưởng năng lượng, mỗi thế giới một nguồn riêng: phân hạch, địa nhiệt, thủy triều, gió, nhiệt mặt trời hoặc mêtan; khởi động tua bin, thử hồ quang, thay ô pin và giữ lưới điện ở 50 Hz.
@@ -56,7 +57,11 @@ Các tệp `.js` nạp theo thứ tự trong `index.html` và dùng chung một 
 | `data.js`, `story.js` | Hành tinh, nhiệm vụ, lời kể |
 | `core.js`, `shaders.js`, `world.js`, `surface.js`, `nature.js` | Không gian, bề mặt, cây cỏ, thời tiết |
 | `models.js`, `mdl.js`, `more.js`, `decor.js`, `mdl/`, `tex/` | Mô hình và ảnh |
-| `life.js`, `moti.js`, `acts.js`, `fauna.js`, `people.js` | Dáng đi, động tác tay chân, sinh vật, con người |
+| `life.js`, `moti.js`, `mocap.js`, `acts.js`, `fauna.js` | Dáng đi, cử chỉ ghi từ người thật, động tác tay chân, sinh vật |
+| `people.js`, `man.js` | Con người, nét mặt, bàn tay |
+| `solid.js` | Hình khối thật của công trình để không đi xuyên |
+| `dive.js`, `sea.js`, `aqua.js` | Bơi lặn, cá và rạn, công trình dưới nước |
+| `tools/` | Mã Blender dựng dáng người và chuyển động |
 | `town.js` | Nhịp sống khu dân cư, trung tâm nghiên cứu, công trình chung |
 | `tech.js` | Trạm thí nghiệm, trạm năng lượng, xưởng công nghiệp, trạm nổi trên hành tinh khí, tàu dò khí quyển |
 | `orbit.js` | Bên trong Trạm Vũ trụ Quốc tế |

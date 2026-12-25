@@ -69,7 +69,7 @@ const ACT={
  loom:{f(c,w,a){const s=sin(a.t*3.4);c.arm(0,.12+.1*s,.16,-.42,w,.9,-.8,.3);c.arm(1,.12-.1*s,.16+.1*max(0,cos(a.t*3.4)),-.42,w,.9,-.8,.3);c.b[1].rotation.y-=.1*s*w;c.b[12].rotation.x-=.16*w;c.b[12].rotation.y=mix(c.b[12].rotation.y,-.2*s,w)}},
  paint:{p:[['p_brs',0,1.5]],f(c,w,a){c.arm(0,.03+.14*sin(a.t*1.7),.4+.12*sin(a.t*2.9),-.45,w,.9,-.7,.2);c.arm(1,.18,.08,-.16,w,1,-.4,.4);c.b[12].rotation.z+=.08*sin(a.t*.8)*w}},
  pot:{f(c,w,a){const q=a.t*5;for(const i of[0,1])c.arm(i,.07+.012*sin(q+i*PI),.1+.05*sin(a.t*.9),-.42,w,.9,-.9,.3);c.b[1].rotation.x-=.2*w;c.b[12].rotation.x-=.22*w}},
- chat:{f(c,w,a){const k=sst(-.1,.5,sin(a.t*.8+(a.s||0))),q=sin(a.t*4.6);c.arm(0,.16+.03*q,.2+.05*q,-.33,w*k,.8,-.9,.3);c.arm(1,.14,.17+.04*sin(a.t*3.7),-.32,w*k*.8,.8,-.9,.3);c.b[12].rotation.x+=.07*sin(a.t*3.1)*(k>.2?1:.5)*w;c.b[12].rotation.z+=.05*sin(a.t*1.1)*w}},
+ chat:{f(c,w,a){if(MO.ok){const s=moSeq(MOT,a.t,a.sd??(a.sd=floor(rnd()*5)));c.g.userData.mp={s,w:w*.8,k:.7};moUp(c.b,s,w*.92,{h:.4});return}const k=sst(-.1,.5,sin(a.t*.8+(a.s||0))),q=sin(a.t*4.6);c.arm(0,.16+.03*q,.2+.05*q,-.33,w*k,.8,-.9,.3);c.arm(1,.14,.17+.04*sin(a.t*3.7),-.32,w*k*.8,.8,-.9,.3);c.b[12].rotation.x+=.07*sin(a.t*3.1)*(k>.2?1:.5)*w;c.b[12].rotation.z+=.05*sin(a.t*1.1)*w}},
  taiji:{cf:t=>.08+.07*(.5+.5*sin(t*.9)),f(c,w,a){const q=a.t*.9;for(const i of[0,1])c.arm(i,.14+.14*cos(q+i*PI*.0),.3+.26*sin(q+i*.7),-.36-.05*cos(q+i),w,.9,-.6,.2);c.b[1].rotation.y+=.3*sin(q*.5)*w}},
  drum:{p:[['p_drm',2,0,0,0,1,-.14,-.02]],f(c,w,a){for(const i of[0,1]){const u=max(0,sin(a.t*8+i*PI))**2;c.arm(i,.09,.12+.16*u,-.38,w,1,-.5,.3)}c.b[1].rotation.z+=.05*sin(a.t*4)*w;c.b[12].rotation.x-=.06*sin(a.t*8)*w}},
  flute:{p:[['p_flt',2,0,0,-.12,1,.02]],f(c,w,a){c.arm(0,.24,.6+.012*sin(a.t*2),-.25,w,.9,-.7,.2);c.arm(1,-.06,.6,-.3,w,.9,-.8,.1);c.b[12].rotation.y=mix(c.b[12].rotation.y,-.28,w);c.b[1].rotation.z+=.05*sin(a.t*1.6)*w}},
@@ -93,7 +93,7 @@ function actEnd(g,k){const a=g&&g.userData.act;if(a&&(!k||a.k==k))a.off=1}
 const aQ=new T3.Quaternion,aE=new T3.Euler(0,0,0,'YXZ'),aP=V(),aP2=V();
 function actStep(g,c,dt){const u=g.userData,a=u.act,b=c.b;a.t+=dt;const off=a.off||a.T&&a.t>a.T;a.w=clamp(a.w+(off?-dt/.3:dt/.26),0,1);if(off&&a.w<=0){actDrop(a);u.act=null;return}const w=sst(0,1,a.w);
  if(!a.o&&a.d.p&&!off&&b[13]){a.o=a.d.p.map(([k,h,x=0,y=0,z=0,s=1,oy=0,oz=0])=>{const o=iMesh(k);o.scale.setScalar(s);b[h==2?1:13+h].add(o);return{g:o,h,tx:x,ty:y,tz:z,x0:x,oy,oz}})}
- a.d.f(c,w,a);if(!a.o)return;
+ a.d.f(c,w,a);mnAct(u,a.d,off?0:w);if(!a.o)return;
  /* món đồ giữ đúng phương trên mặt đất, không xoay theo cổ tay */
  for(const o of a.o){aE.set(o.tx,o.ty,o.tz);if(o.h==2){aP.set(0,0,0);for(const i of[0,1]){const q=aP2.copy(b[13+i].position);q.addScaledVector(b[13+i].position,.2).applyQuaternion(b[3+i*2].quaternion).add(b[3+i*2].position).applyQuaternion(b[2+i*2].quaternion).add(b[2+i*2].position);aP.addScaledVector(q,.5)}o.g.position.copy(aP);o.g.position.y+=o.oy;o.g.position.z+=o.oz;aQ.copy(b[0].quaternion).multiply(b[1].quaternion).conjugate();o.g.quaternion.setFromEuler(aE).premultiply(aQ)}
   else{const i=o.h;o.g.position.copy(b[13+i].position).multiplyScalar(.27);aQ.copy(b[0].quaternion).multiply(b[1].quaternion).multiply(b[2+i*2].quaternion).multiply(b[3+i*2].quaternion).multiply(b[13+i].quaternion).conjugate();o.g.quaternion.setFromEuler(aE).premultiply(aQ)}

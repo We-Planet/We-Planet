@@ -36,7 +36,7 @@ function civBind(on){on('[data-gv]',x=>{const k=x.dataset.gv,n=AGE[civ.a+1].g[k]
 function civInit(q){exPut(q);prodCatch(q.w.id);for(const e of q.bl)if(e.b.k=='frm')cropM(q,e);q.pT=0;q.sT=0}
 function civTick(q,dt){truckStep(q,dt);if(q.fsT>0)fesStep(q,dt);
  if((q.sT-=dt)<0){q.sT=.42;const s=bs_(q.w.id);for(const e of q.bl){const o=e.g.userData.o;if(!o.smoke||e.b.br||e.b.off||e.far&&hypot(e.b.x-lcam.position.x,e.b.z-lcam.position.z)>80)continue;if(e.d.pr&&e.sr&&e.sr!='ok'&&e.sr!='slow')continue;const c=cos(e.b.r||0),n=sin(e.b.r||0),[x,y,z]=o.smoke;puff(q,e.b.x+x*c+z*n,e.b.y+y,e.b.z-x*n+z*c,.42)}}
- if((q.pT-=dt)>0)return;q.pT=1;const id=q.w.id,s=bs_(id),n=Date.now();if(!s.b.some(b=>BD[b.k]&&BD[b.k].k>2))return;if(!s.pt||n-s.pt>6e3)prodCatch(id);else{prodStep(id,(n-s.pt)/1e3);s.pt=n}if((q.sv=(q.sv||0)+1)>=8){q.sv=0;bsS(id)}
+ if((q.pT-=dt)>0)return;q.pT=1;const id=q.w.id,s=bs_(id),n=Date.now();if(!s.b.some(b=>BD[b.k]&&BD[b.k].k>2&&BD[b.k].k<5))return;if(!s.pt||n-s.pt>6e3)prodCatch(id);else{prodStep(id,(n-s.pt)/1e3);s.pt=n}if((q.sv=(q.sv||0)+1)>=8){q.sv=0;bsS(id)}
  const v=vit(q.w,s),cp=capG(s);for(const e of q.bl){if(e.d.pr){e.sr=prodSt(e.b,s,id,v,cp)[0]}if(e.b.k=='frm'){if(!e.cg||e.ck!=(e.b.cr||'let'))cropM(q,e);cropS(q,e)}}
  if(!$('sh').hidden&&shK_=='prod'&&selB&&!selB.b.br){const i=document.querySelector('.rcp>i');if(i)i.style.setProperty('--k',min(1,(selB.b.p||0)/recT(selB.b,id)))}}
 /* biểu tượng trên đầu công trình */
