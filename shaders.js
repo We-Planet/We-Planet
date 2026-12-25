@@ -81,7 +81,7 @@ for(int i=0;i<130;i++){float r=length(p);if(r<1.){dead=1.;break;}if(r>14.5&&dot(
 float a=max(al,dead);gl_FragColor=vec4(col,a);}`};
 /* ---------- Bề mặt ---------- */
 const SKYFN=NOISE+`uniform vec3 top,hor,sunD,sunC,halo,cc,sunD2,sunC2;uniform float sunS,sunS2,cloud,stars,aur,t,flash,wind,ringSky,air;
-vec3 skyG(vec3 d){float y=max(d.y,0.);vec3 c=mix(hor,top,1.-exp(-y*3.6));float s=max(dot(d,sunD),0.);c=mix(c,halo,(pow(s,6.)*.5+pow(s,40.)*.4)*air);if(sunS2>0.)c+=sunC2*pow(max(dot(d,sunD2),0.),50.)*.3;return c+flash*.35;}`;
+vec3 skyG(vec3 d){float y=max(d.y,0.);vec3 c=mix(hor,top,1.-exp(-y*3.6));float s=max(dot(d,sunD),0.);float hb=smoothstep(1.7,2.6,hor.r+hor.g+hor.b);c=mix(c,halo,(pow(s,mix(6.,9.,hb))*mix(.5,.2,hb)+pow(s,40.)*mix(.4,.3,hb))*air);if(sunS2>0.)c+=sunC2*pow(max(dot(d,sunD2),0.),50.)*.3;return c+flash*.35;}`;
 const SKY={v:`varying vec3 D;varying vec2 W;void main(){W=uv;D=position;vec4 p=projectionMatrix*mat4(mat3(viewMatrix))*vec4(position,1.);gl_Position=p.xyww;}`,
 f:SKYFN+`varying vec3 D;varying vec2 W;uniform sampler2D mw;uniform float mwK;float disc(vec3 d,vec3 s,float z){float a=acos(clamp(dot(d,s),-1.,1.));return smoothstep(z*1.03,z*.97,a);}
 void main(){vec3 d=normalize(D),c=skyG(d);float y=max(d.y,0.);

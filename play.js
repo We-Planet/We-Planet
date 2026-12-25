@@ -34,7 +34,7 @@ function tapWorld(x,y){const q=ls;if(q&&q.hm)return hTap(x,y);if(!q||q.kind!='ro
  const d=V((x/W0)*2-1,1-(y/H0)*2,.5).unproject(lcam).sub(lcam.position).normalize(),c=lcam.position.clone();if(d.y>.15)return;for(let i=0;i<260;i++){c.addScaledVector(d,.25+i*.006);if(c.y<height(q.l,c.x,c.z)){if(q.bm){q.bm.at={x:c.x,z:c.z};A.fx('tap');return}q.goal={x:c.x,z:c.z,t:0};markAt(q,c);A.fx('tap');return}if(hypot(c.x-P.x,c.z-P.z)>70)return}}
 function markAt(q,c){if(!q.gm_){q.gm_=new T3.Mesh(new T3.RingGeometry(.3,.38,36),new T3.MeshBasicMaterial({color:'#ffe2e8',transparent:true,depthWrite:false,fog:false,polygonOffset:true,polygonOffsetFactor:-6,polygonOffsetUnits:-6}));q.s.add(q.gm_)}const h=height(q.l,c.x,c.z),n=V(height(q.l,c.x-.4,c.z)-height(q.l,c.x+.4,c.z),.8,height(q.l,c.x,c.z-.4)-height(q.l,c.x,c.z+.4)).normalize();q.gm_.position.set(c.x,h+.06,c.z);q.gm_.quaternion.setFromUnitVectors(V(0,0,1),n);q.gk=1}
 /* ---- Một khung hình ---- */
-function lstep(dt){const q=ls,t=tU.value,l=q.l,w=q.w;q.t+=dt;for(const u of q.ups)u(t);let near_=null;
+function lstep(dt){const q=ls,t=tU.value,l=q.l,w=q.w;q.t+=dt;packO2(q);for(const u of q.ups)u(t);let near_=null;
  if(l.bolt){q.bolt-=dt;if(q.bolt<0){q.bolt=4+Math.random()*7;q.rum=1.1}if(q.rum>0&&(q.rum-=dt)<=0)A.fx('thunder');q.U.flash.value=!calm&&q.bolt<.3?max(0,sin(q.bolt*32))*.45*q.bolt/.3:0}
  if(l.pulse){const k=(t*.8)%1;if(!q.hz.f)q.U.flash.value=calm?0:.1*exp(-k*9);if(k<q.lk)A.fx('pulse');q.lk=k}
  if(w.id=='earth'&&(q.bd=(q.bd??2)-dt)<0){q.bd=1.5+Math.random()*4;A.fx('bird')}

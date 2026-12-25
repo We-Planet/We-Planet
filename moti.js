@@ -84,3 +84,21 @@ function suitGait(r,g,jc,o={}){const b=r.bones,B=n=>b[n].rotation,L1=.3625,L2=.3
   if(md.m>.01){/* cúi làm việc bằng hai tay */const j=sin(t*19);arm(0,.06,.06+.012*j,-.42,md.m,.8,-.8,.3);arm(1,.0,.16+.012*j,-.4,md.m,.9,-.6,.2)}
   if(g.userData.act)actStep(g,C_,dt);
   jc.forEach(j=>{j.visible=!!jet;j.scale.set(1,.7+Math.random()*.7,1)})}}
+
+/* ---- Ba lô sinh tồn: tấm ốp, đường ghép, bình khí, ống dẫn, đèn báo. Một lưới, một lần vẽ, gắn vào xương lưng. Đèn báo của người chơi đổi màu theo oxy. ---- */
+let PKG=null;const packZ=(x,y)=>.408-.028*sst(.02,.13,abs(x))-.07*sst(.13,.25,abs(x))-.035*sst(.55,.7,y);
+function packG(){if(PKG)return PKG;const L=[],a=(g,c,p,r,s,w=0)=>L.push([paint(g,c,w),p,r,s]),D='#4b4753',P='#efe8dc',S='#b9b6ba',K='#e2607c',
+ /* tấm bo góc ôm theo lưng ba lô */
+ pl=(x,y,w,h,c,t,r=.03,gw=0)=>{const n=new T3.PlaneGeometry(w,h,12,12),q=n.attributes.position;for(let i=0;i<q.count;i++){let u=q.getX(i),v=q.getY(i);const ex=w/2-r,ey=h/2-r,dx=max(0,abs(u)-ex),dy=max(0,abs(v)-ey),d=hypot(dx,dy);if(d>r){u=Math.sign(u)*(ex+dx*r/d);v=Math.sign(v)*(ey+dy*r/d)}const e=max(abs(u)/(w/2),abs(v)/(h/2)),z=packZ(x+u,y+v)+t+.013-(e>.88?(e-.88)/.12*(t<.012?.03:min(t*.5,.012)):0);q.setXYZ(i,x+u,y+v,z)}n.computeVertexNormals();a(n,c,undefined,undefined,undefined,gw)},
+ cy=(r,h,c,x,y,z,rx=0,rz=0,n=14)=>a(new T3.CylinderGeometry(r,r,h,n),c,[x,y,z],[rx,0,rz]),tu=(pts,r,c)=>a(new T3.TubeGeometry(new T3.CatmullRomCurve3(pts.map(p=>V(...p))),16,r,7),c);
+ pl(0,.485,.318,.292,D,.010,.045);pl(0,.485,.296,.27,P,.021,.038);
+ /* vạch màu, ô kỹ thuật, khe tản nhiệt */pl(0,.553,.292,.026,K,.0245,.004);pl(-.076,.452,.112,.098,D,.0245,.014);pl(-.076,.452,.1,.086,'#d8d0c4',.0275,.012);for(let i=0;i<4;i++)pl(-.076,.424+i*.0185,.072,.008,D,.031,.003);
+ /* màn báo và nhãn */pl(.074,.468,.108,.064,D,.0255,.012);pl(.074,.468,.09,.046,'#20242c',.0285,.008);for(let i=0;i<4;i++)pl(.0425+i*.021,.468,.014,.03,'#eaff9a',.0315,.003,1);pl(.074,.4125,.1,.02,K,.0255,.004);pl(.05,.4125,.036,.008,'#fff6ea',.0285,.002);
+ /* ốc góc */for(const x of[-1,1])for(const y of[.372,.596])cy(.0085,.012,S,x*.127,y,packZ(.127,y)+.0355,PI/2,0,10);
+ /* quai xách */tu([[-.06,.655,.37],[-.052,.69,.412],[0,.7,.424],[.052,.69,.412],[.06,.655,.37]],.0105,D);
+ /* hai bình khí bên hông */for(const s of[-1,1]){cy(.042,.235,S,s*.262,.47,.235,0,0,18);a(new T3.SphereGeometry(.042,18,10),S,[s*.262,.5875,.235]);a(new T3.SphereGeometry(.042,18,10),D,[s*.262,.3525,.235]);cy(.0435,.022,K,s*.262,.535,.235,0,0,18);cy(.0445,.014,D,s*.262,.41,.235,0,0,18);cy(.013,.03,D,s*.262,.64,.235,0,0,10);tu([[s*.262,.645,.235],[s*.235,.69,.262],[s*.17,.69,.31],[s*.12,.655,.36]],.0088,D);tu([[s*.262,.325,.235],[s*.262,.275,.262],[s*.2,.262,.34],[s*.125,.335,.408]],.0105,D)}
+ return PKG=fuseC(L)}
+const packM=()=>{const m=skinM('#eaff9a','#000000',{color:'#ffffff',roughness:.6,envMapIntensity:.7});m.userData.u.gk.value=1.15;return m};let PKM=null;
+function packOn(g){const u=g.userData;if(!u.chest||u.pack)return;const m=new T3.Mesh(packG(),PKM||(PKM=packM()));m.receiveShadow=true;u.chest.add(m);u.pack=m}
+const PKC=[C('#ff4a3d'),C('#ffc24a'),C('#eaff9a')];
+function packO2(q){const p=q.as&&q.as.userData.pack;if(!p)return;if(p.material==PKM)p.material=packM();const u=p.material.userData.u,o=q.home?1:q.o2??1;u.gc.value.copy(PKC[o<.25?0:o<.5?1:2]);u.gk.value=o<.25&&!calm?.35+1.1*abs(sin(tU.value*3.4)):1.15}
