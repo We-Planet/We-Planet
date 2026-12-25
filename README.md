@@ -1,0 +1,64 @@
+# We Planet!
+
+Game khám phá vũ trụ 3D bằng tiếng Việt, chạy ngay trên trình duyệt điện thoại và máy tính.
+
+![Căn cứ trên hành tinh mới](thumb.jpg)
+
+- Đáp xuống 36 hành tinh và mặt trăng, đào vật liệu, dựng căn cứ, trồng trọt, sản xuất, mời dân cư tới ở.
+- Tự thiết kế tối đa ba hành tinh riêng: đất, nước, bầu trời, cây, thú, trọng lực.
+- Chơi cùng người thật: gặp nhau trên cùng hành tinh, trò chuyện, kết bạn, nhắn tin, tặng quà, ghé hành tinh của nhau.
+
+## Chơi một mình
+
+Game là trang tĩnh, không cần bước dựng nào:
+
+```sh
+python3 -m http.server 8000
+```
+
+Rồi mở <http://localhost:8000>. Muốn đưa lên GitHub Pages: vào **Settings → Pages**, chọn nhánh `main`, thư mục `/ (root)`. Bản này lưu tiến trình trên trình duyệt và không có phần chơi chung.
+
+## Chơi cùng bạn bè
+
+Phần chơi chung cần một máy chủ nhỏ (Node 18 trở lên):
+
+```sh
+cd server
+npm install
+npm start
+```
+
+Mở <http://localhost:8080>. Người khác vào cùng địa chỉ sẽ thấy nhau. Khi đặt trên mạng, hãy chạy sau HTTPS vì trình duyệt chỉ cho khóa tin nhắn trên trang HTTPS hoặc `localhost`.
+
+| Biến | Mặc định | Ý nghĩa |
+| --- | --- | --- |
+| `PORT` | `8080` | Cổng |
+| `DATA` | `server/data` | Nơi lưu thẻ người chơi, tin nhắn đã khóa và bản lưu |
+| `ORIGIN` | cùng tên miền | Các tên miền được phép nối vào, cách nhau bằng dấu phẩy |
+| `TRUST_PROXY` | trống | Đặt `1` khi chạy sau proxy, để bỏ giới hạn số kết nối trên mỗi địa chỉ IP |
+
+Mỗi trình duyệt giữ một mã bí mật thay cho tài khoản. Xóa dữ liệu trang là mất mã đó. Máy chủ hợp cho một nhóm bạn; nếu mở cho đông người thì cần thêm đăng nhập và người kiểm duyệt.
+
+Nội dung tin nhắn được khóa trên máy người gửi (ECDH P-256, AES-GCM) nên kho dữ liệu chỉ có bản mã. Mã công khai do máy chủ chuyển giúp, vì vậy hãy chọn máy chủ bạn tin.
+
+Kiểm máy chủ: `cd server && npm test`.
+
+## Cấu trúc
+
+Các tệp `.js` nạp theo thứ tự trong `index.html` và dùng chung một phạm vi, không có bước đóng gói.
+
+| Tệp | Nội dung |
+| --- | --- |
+| `data.js`, `story.js` | Hành tinh, nhiệm vụ, lời kể |
+| `core.js`, `shaders.js`, `world.js`, `surface.js`, `nature.js` | Không gian, bề mặt, cây cỏ, thời tiết |
+| `models.js`, `mdl.js`, `more.js`, `decor.js`, `mdl/`, `tex/` | Mô hình và ảnh |
+| `life.js`, `fauna.js`, `people.js` | Dáng đi, sinh vật, con người |
+| `base.js`, `civ*.js`, `home.js`, `room.js`, `use.js` | Căn cứ, sản xuất, văn hóa, nhà ở, đồ dùng |
+| `play.js`, `flight.js`, `mission.js`, `mini.js`, `quest.js` | Điều khiển, bay, nhiệm vụ, hành trình |
+| `make.js` | Tự thiết kế hành tinh |
+| `net.js`, `social.js` | Gặp nhau, kết bạn, nhắn tin |
+| `save.js`, `vault.js` | Lưu, đồng bộ, khôi phục |
+
+## Nguồn và giấy phép
+
+Mô hình, ảnh và số liệu của bên thứ ba ghi ở [CREDITS.md](CREDITS.md), giữ giấy phép riêng của từng nguồn. Mã nguồn của game chưa chọn giấy phép.
