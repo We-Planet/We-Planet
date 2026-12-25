@@ -244,7 +244,7 @@ function hxStep(dt){const H=HX;if(!H)return;const q=H.q,P=H.P,t=H.t+=dt,E=H.ex;f
  if((H.bd_=(H.bd_||0)+dt)>2.5&&!(E&&E.k=='grid')){H.bd_=0;if(H.kind=='rcl')wsRun(bs_(q.w.id));H.bdraw()}
  hxCam(H,dt,t);
  /* đốm sáng, nút dùng gần nhất */let n=null,nd=1.7;for(const m of H.nv){const s=m.userData.k,o=s.k=='out',dn=(ST.hl||{})[s.k];m.visible=!H.ex;m.scale.setScalar(o?.2:(dn?.2:.3+.05*sin(t*3+m.position.x)));m.material.opacity=o?.5:dn?.45:.95;if(H.ex)continue;const d=o?hypot(P.x,P.z-5.6)*1.15:hypot(P.x-s.p[0],P.z-s.p[1]);if(d<nd){nd=d;n=o?['door',()=>hxOut(),m.position]:[s.ic,()=>hxGo(s.k),m.position]}}if(!H.ex&&!busy)for(const f of H.fk){const d=hypot(f.x-P.x,f.z-P.z);if(d<1.35&&d<nd-.2){nd=d;ha.set(f.x,1.95+f.y,f.z);n=['say',()=>{f.tk=5;say(HXT[H.kind][(H.ti=(H.ti||0)+1)%5],f.n);A.fx('chirp');if(cdn('hxtk'+f.i,90))xp(1)},ha]}}
- if(n&&!busy&&!H.ex){pj.copy(n[2]).project(lcam);setAct(pj.z<1?[n[0],n[1],n[2],lcam]:null)}else setAct(null);
+ if(n&&!busy&&!H.ex){pj.copy(n[2]).project(lcam);setAct(pj.z<1?[n[0],n[1],n[2],lcam,H.P]:null)}else setAct(null);
  if((H.hu=(H.hu||0)-dt)<0){H.hu=.2;const e=$('ob_m').querySelector('.me');if(e)e.setAttribute('transform',`translate(${hxPt(P.x,P.z).join(' ')}) rotate(${(-P.f*180/PI-90).toFixed(0)})`);A.tick({d:1,su:0,v:0,sp:0,o2:1,g:.6,n:{mac:[.75,0]}})}
  shk(lcam,dt);present(H.s,lcam)}
 const drag_=()=>dragLook;
