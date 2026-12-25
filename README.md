@@ -57,6 +57,8 @@ Các tệp `.js` nạp theo thứ tự trong `index.html` và dùng chung một 
 | `play.js`, `flight.js`, `mission.js`, `mini.js`, `quest.js` | Điều khiển, bay, nhiệm vụ, hành trình |
 | `make.js`, `wonder.js` | Tự thiết kế hành tinh, kỳ quan |
 | `net.js`, `social.js` | Gặp nhau, kết bạn, nhắn tin |
+| `look.js` | Pha màu từng thế giới, đèn theo máy quay, sỏi quanh chân, nền ngoài phòng |
+| `ware.js` | Hình 3D của vật phẩm, đồ chơi, nội thất, sân chơi, mũ và màu áo |
 | `fun.js`, `park.js` | Đường đua, nhặt sao, cử chỉ, lưu bút, sân khấu, sự kiện |
 | `save.js`, `vault.js` | Lưu, đồng bộ, khôi phục |
 
