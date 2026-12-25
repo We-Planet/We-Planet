@@ -32,7 +32,7 @@ function suitGait(r,g,jc,o={}){const b=r.bones,B=n=>b[n].rotation,L1=.3625,L2=.3
  let w=0,av=0,ph=rnd(),lsp=0,lf=null,air0=0,idle=rnd()*20,md={c:0,m:0,h:0},sp_=0,lz=1+rnd()*2,sz_=2+rnd()*6,vz=5+rnd()*8,gz=4+rnd()*7,ly=null,vy=0,still=0;const hp=V(),R_=new T3.Quaternion,E_=new T3.Euler(0,0,0,'XYZ'),
   /* chỗ hai bàn chân đang đặt khi đứng: tọa độ thật, để xoay người thì phải nhấc chân bước */
   FT=[0,1].map(i=>({x:0,z:0,a:0,k:1,ox:0,oz:0,x0:0,z0:0,a0:0,set:0}));for(const i of[0,1])b[i].rotation.order='YXZ';for(const i of[2,4])b[i].rotation.order='ZXY';
- return g.userData.gait=C_,(dt,sp,air,jet,scan,mode,gr=9)=>{dt=min(dt,.05);const lo=clamp(1-gr/9.8,0,.84),t=tU.value,sit=mode=='sit'||mode=='ride',act=g.userData.act,fly=air&&!sit;C_.t=t;C_.dt=dt;
+ return g.userData.gait=C_,(dt,sp,air,jet,scan,mode,gr=9)=>{dt=min(dt,.05);/* người nhỏ hơn thì bước nhiều hơn, bàn chân vẫn bám đúng chỗ */const sc=g.userData.sc||1,GX=g.position.x/sc,GZ=g.position.z/sc,low=sc<1?.2:0;sp/=sc;const lo=clamp(1-gr/9.8,0,.84),t=tU.value,sit=mode=='sit'||mode=='ride',act=g.userData.act,fly=air&&!sit;C_.t=t;C_.dt=dt;
   const ad=act&&act.d,aw=act?sst(0,1,act.w):0;S.cr=mix(S.cr,ad?(ad.cf?ad.cf(act.t):ad.c||0)*aw:0,min(1,dt*12));S.kn=mix(S.kn,ad&&ad.kn?aw:0,min(1,dt*9));S.sg=mix(S.sg,ad&&ad.sg?aw:0,min(1,dt*9));S.wv=mix(S.wv,scan===2?1:0,min(1,dt*8));if(scan===2)scan=false;const cr=S.cr;
   const w0=w;w+=((air||sit?0:sst(.03,.5,sp))-w)*min(1,dt*9);if(w<.001)w=0;av+=((fly?1:0)-av)*min(1,dt*(fly?8:13));for(const[q,n]of[['c','carry'],['m','mine']])md[q]+=((mode==n?1:0)-md[q])*min(1,dt*7);md.h+=((scan?1:0)-md.h)*min(1,dt*7);sp_=clamp(sp_+(sit?dt/.78:-dt/.62),0,1);const se=sp_*sp_*(3-2*sp_),sb=sin(PI*sp_);
   if(ly!=null&&dt>0)vy=mix(vy,clamp((g.position.y-ly)/dt,-9,9),min(1,dt*12));ly=g.position.y;
@@ -53,19 +53,19 @@ function suitGait(r,g,jc,o={}){const b=r.bones,B=n=>b[n].rotation,L1=.3625,L2=.3
   const yaw=df*.17*w*(1-.35*rn)+S.tr*.35*wi,rol=ds*.05*w*(1-.5*rn)+S.sw*.05*wh;
   r.root.position.set(px,0,0);b[0].position.set(0,.93+py,pz);B(0).set(-(.02+.06*run)*w-md.m*.1-sb*.12+S.vl*.35*se,yaw,rol);
   E_.set(B(0).x,B(0).y,B(0).z,'YXZ');R_.setFromEuler(E_).conjugate();
-  const sn=sin(fa),cs=cos(fa),far=hypot(FT[0].x-g.position.x,FT[0].z-g.position.z)>1.1;
+  const sn=sin(fa),cs=cos(fa),far=hypot(FT[0].x-GX,FT[0].z-GZ)>1.1;
   for(const i of[0,1]){const o=i?-1:1,f=F[i],q=FT[i],gx=o*mix(.155,.105-.03*rn,w),gz_=-.01-f.f;// bàn chân mục tiêu trong hệ gốc
    /* đứng: bàn chân bám đất; lệch quá thì nhấc lên đặt lại */
    const rx=o*.158+(q.jx||0)*o,rz=(i?-.05:.045)+(q.jz||0),ra=-o*.13;let lx,lz_,la,ly_=0,lpz=0;
-   if(!q.set||far||w>.5||se>.5||av>.5){const ux=w>.5?gx:rx,uz=w>.5?gz_:rz;q.x=g.position.x+ux*cs+uz*sn;q.z=g.position.z-ux*sn+uz*cs;q.a=fa+(w>.5?ra*.4:ra);q.k=1;q.set=1;q.go=0;lx=ux;lz_=uz;la=dAng(q.a,fa)}
-   else{const dx=q.x-g.position.x,dz=q.z-g.position.z;lx=dx*cs-dz*sn;lz_=dx*sn+dz*cs;la=dAng(q.a,fa);const e=hypot(lx-rx,lz_-rz),oth=FT[1-i];
-    if(q.k>=1&&oth.k>=1&&(e>.13||abs(la-ra)>.42||q.go&&e>.02)&&w<.35){const eo=hypot((oth.x-g.position.x)*cs-(oth.z-g.position.z)*sn+o*.158,(oth.x-g.position.x)*sn+(oth.z-g.position.z)*cs);if(e>=eo-.1||q.go||abs(la-ra)>.42){q.k=0;q.go=0;q.x0=lx;q.z0=lz_;q.a0=la;q.wx=q.x;q.wz=q.z;q.wa=q.a}}
-    if(q.k<1){q.k=min(1,q.k+dt/.3);const e=sst(0,1,q.k),tx=g.position.x+rx*cs+rz*sn,tz=g.position.z-rx*sn+rz*cs;q.x=mix(q.wx,tx,e);q.z=mix(q.wz,tz,e);q.a=q.wa+dAng(fa+ra,q.wa)*e;ly_=.055*sin(PI*q.k);lpz=-.32*sin(PI*q.k)*(1-q.k);const X=q.x-g.position.x,Z=q.z-g.position.z;lx=X*cs-Z*sn;lz_=X*sn+Z*cs;la=dAng(q.a,fa)}}
+   if(!q.set||far||w>.5||se>.5||av>.5){const ux=w>.5?gx:rx,uz=w>.5?gz_:rz;q.x=GX+ux*cs+uz*sn;q.z=GZ-ux*sn+uz*cs;q.a=fa+(w>.5?ra*.4:ra);q.k=1;q.set=1;q.go=0;lx=ux;lz_=uz;la=dAng(q.a,fa)}
+   else{const dx=q.x-GX,dz=q.z-GZ;lx=dx*cs-dz*sn;lz_=dx*sn+dz*cs;la=dAng(q.a,fa);const e=hypot(lx-rx,lz_-rz),oth=FT[1-i];
+    if(q.k>=1&&oth.k>=1&&(e>.13||abs(la-ra)>.42||q.go&&e>.02)&&w<.35){const eo=hypot((oth.x-GX)*cs-(oth.z-GZ)*sn+o*.158,(oth.x-GX)*sn+(oth.z-GZ)*cs);if(e>=eo-.1||q.go||abs(la-ra)>.42){q.k=0;q.go=0;q.x0=lx;q.z0=lz_;q.a0=la;q.wx=q.x;q.wz=q.z;q.wa=q.a}}
+    if(q.k<1){q.k=min(1,q.k+dt/.3);const e=sst(0,1,q.k),tx=GX+rx*cs+rz*sn,tz=GZ-rx*sn+rz*cs;q.x=mix(q.wx,tx,e);q.z=mix(q.wz,tz,e);q.a=q.wa+dAng(fa+ra,q.wa)*e;ly_=.055*sin(PI*q.k);lpz=-.32*sin(PI*q.k)*(1-q.k);const X=q.x-GX,Z=q.z-GZ;lx=X*cs-Z*sn;lz_=X*sn+Z*cs;la=dAng(q.a,fa)}}
    if(S.g=='scuff'&&i==(S.sw>0?1:0)){const k=S.gw*sin(S.gt*5);lz_+=-.05*S.gw-.045*k;ly_+=.012*max(0,cos(S.gt*5))*S.gw;lpz-=.3*S.gw}
    {const k=max(md.m,S.sg);if(k>.01)lz_+=(i?-.13:.15)*k;if(S.kn>.01){lz_+=(i?-.12:.26)*S.kn;if(!i){ly_+=.05*S.kn;lpz-=.95*S.kn}}}
    const fx=mix(lx,gx,w)-px,fz=mix(lz_,gz_,w)-pz-.02+.02,fy=ANK+mix(ly_,f.y,w);hp.set(b[6+i*2].position.x,b[6+i*2].position.y,b[6+i*2].position.z);const d=V(fx,fy-(.93+py),fz).applyQuaternion(R_).sub(hp),D=clamp(d.length(),.3,L1+L2-.002),kn=PI-Math.acos(clamp((L1*L1+L2*L2-D*D)/(2*L1*L2),-1,1)),th=atan2(-d.z,-d.y)+Math.acos(clamp((L1*L1+D*D-L2*L2)/(2*L1*D),-1,1)),ab=atan2(d.x,hypot(d.y,d.z))-o*.105;
    /* bay: đang lên thì co một gối, đang rơi thì duỗi chân đón đất */const up=clamp(.5+vy*.18,0,1),aH=mix(i?.42:.3,i?.95:.12,up)+sin(t*2.2+i*2)*.06,aK=mix(i?-.55:-.42,i?-1.35:-.4,up);
-   const sH=i?S.k2:S.k0,sK=i?S.k3:S.k1,hA=mix(mix(th,aH,av),sH,se),kA=mix(mix(-kn,aK,av),sK,se);B(6+i*2).set(hA,0,mix(mix(ab,o*.05,av),o*S.kz,se));B(7+i*2).set(kA,0,0);const fp=mix(lpz,f.p,w);B(10+i).set(mix(mix(fp,-.38,av)-(hA+kA)*(1-av*.6)-B(0).x*(1-av),-(hA+kA)-B(0).x,se),mix(la,-o*.05,max(w,se,av)),-mix(ab,0,av)*.6*(1-se))}
+   const sH=(i?S.k2:S.k0)-low,sK=(i?S.k3:S.k1)+low,hA=mix(mix(th,aH,av),sH,se),kA=mix(mix(-kn,aK,av),sK,se);B(6+i*2).set(hA,0,mix(mix(ab,o*.05,av),o*S.kz,se));B(7+i*2).set(kA,0,0);const fp=mix(lpz,f.p,w);B(10+i).set(mix(mix(fp,-.38,av)-(hA+kA)*(1-av*.6)-B(0).x*(1-av),-(hA+kA)-B(0).x,se),mix(la,-o*.05,max(w,se,av)),-mix(ab,0,av)*.6*(1-se))}
   // ngồi: cứ một lúc lại đổi kiểu
   vz-=dt;if(vz<0){vz=7+rnd()*11;S.sv=rnd()<.4?0:floor(rnd()*SITV.length)}const sv=mode=='ride'||act?SITV[0]:SITV[S.sv|0];['vl','k0','k1','k2','k3','kz'].forEach((k,i)=>spring(S,k,sv[i]+(k=='k1'&&S.sv==1?.05*sin(idle*3.4)*(sin(idle*.7)>.3?1:0):0),3.4,1,dt));
   // thân và tay: vai ngược pha với hông, khuỷu gập nhiều hơn khi chạy, bàn tay theo sau một nhịp

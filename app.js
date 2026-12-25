@@ -97,6 +97,8 @@ let act_=null;function setAct(a){const b=$('act');if(!a){act_=null;if(!b.hidden)
 Object.assign(IC,{stand:'M12 6a1.800 1.800 0 100-.01M12 9.500v5.500M8 11.500l4-2 4 2M12 15l-2.500 5.500M12 15l2.500 5.500',getoff:'M12 4v11M7 10.500l5 5 5-5M5 20h14'});
 function actEx(t,fn,i='stand'){const b=$('act'),k='ex'+t;act_=fn;b.hidden=false;if(b.dataset.s!=k){b.dataset.s=k;b.classList.add('pil');b.querySelector('i').innerHTML=ic(i)+'<span></span>';b.querySelector('span').textContent=t;b.setAttribute('aria-label',t)}b.style.transform='translate(-50%,0)'}
 const actOf=b=>{if(b.classList.contains('pil')){b.classList.remove('pil','hi');b.removeAttribute('aria-label')}};
+/* vật nằm ngoài khung hình hay sau lưng máy quay: để huy hiệu cạnh người, không dạt ra góc màn hình */
+const bdAt=(P,c)=>{pj.project(c);if(pj.z>1||abs(pj.x)>1.02||abs(pj.y)>1.02)pj.set(P.x,(P.y||0)+.95,P.z).project(c)};
 /* huy hiệu tròn tránh đầu và thân nhân vật: lệch sang bên nào gần hơn, giữ bên đó cho khỏi giật */
 let avS=0;const avP=new T3.Vector3;function avoid(x,y,P,c=lcam){avP.set(P.x,(P.y||0)+1.82,P.z).project(c);if(avP.z>1)return x;const cx=(avP.x*.5+.5)*W0,t=(-avP.y*.5+.5)*H0;avP.set(P.x,(P.y||0)+.75,P.z).project(c);const m=(-avP.y*.5+.5)*H0,w=clamp((m-t)*.27,8,W0*.2)+30;if(y<t-26||y>m+20||abs(x-cx)>w+(avS?10:0)){avS=0;return x}if(!avS||abs(x-cx)>24)avS=x<cx?-1:1;let X=cx+avS*w;if(X<36||X>W0-36){avS=-avS;X=cx+avS*w}return clamp(X,36,W0-36)}
 $('act').onclick=()=>act_&&act_();
