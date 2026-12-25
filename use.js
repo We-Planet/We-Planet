@@ -40,7 +40,7 @@ const USE={
  ben:{ic:'bench',t:'Ngồi nghỉ',f:usSit},pav:{ic:'bench',t:'Ngồi nghỉ',f:usSit},
  swg:{ic:'swing',t:'Đu xích đu',f:usSit},
  fer:{ic:'wheel',t:'Lên đu quay',f:(q,e)=>usSit(q,e,{dist:9})},
- bil:{ic:'play',t:'Xem phim',f(q,e){usSit(q,e,{dist:6});uSay('Đang chiếu: '+pick_(FILM),'play');for(const f of q.fk)if(!f.st&&hypot(f.x-e.b.x,f.z-e.b.z)<30){f.se=e;f.wt=7.9;const a=(e.b.r||0),r=e.d.r+1;f.tx=e.b.x+sin(a)*r;f.tz=e.b.z+cos(a)*r}}},
+ bil:{ic:'play',t:'Xem phim',f(q,e){usSit(q,e,{dist:6,ac:'rec'});uSay('Đang chiếu: '+pick_(FILM),'play');for(const f of q.fk)if(!f.st&&hypot(f.x-e.b.x,f.z-e.b.z)<30){f.se=e;f.wt=7.9;const a=(e.b.r||0),r=e.d.r+1;f.tx=e.b.x+sin(a)*r;f.tz=e.b.z+cos(a)*r}}},
  tbl:{ic:'tea',t:'Uống trà',f(q,e){let k=0;usSit(q,e,{tick(dt){if(!this.ac){this.ac='sip';actSet(q.as,'sip')}if((k+=dt)>2.5&&k<9){k=9;q.hot=max(q.hot||0,90);A.fx('ok');uSay('Trà ấm, bước chân nhanh hơn','tea')}}})}},
  rob:{ic:'tea',t:'Nhận trà',f:(q,e)=>usDo(q,e,'sip',3.1,()=>{e.bn_=1;A.fx('chirp');if(cdn('rob',120)){q.hot=max(q.hot||0,120);xp(2);uSay('Trà nóng, bước chân nhanh hơn','tea')}else say('Từ từ thôi, uống nữa là mất ngủ đó.','Robot bán trà')})},
  bal:{ic:'balloon',t:'Bay lên cao',f(q,e){const h=mvOf(e,'float');let y=0;usOn(q,e,{m:'',stay:1,dist:11,pos(){y=26*sst(1,11,q.us?q.us.t:0);h.position.y=2.2+y+sin(tU.value*.5)*.25;h.updateWorldMatrix(true,false);const v=h.localToWorld(V(0,1.1,0));return[v.x,v.y,v.z,q.yaw]}});A.fx('gust')}},
