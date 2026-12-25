@@ -52,7 +52,8 @@ Các tệp `.js` nạp theo thứ tự trong `index.html` và dùng chung một 
 | `data.js`, `story.js` | Hành tinh, nhiệm vụ, lời kể |
 | `core.js`, `shaders.js`, `world.js`, `surface.js`, `nature.js` | Không gian, bề mặt, cây cỏ, thời tiết |
 | `models.js`, `mdl.js`, `more.js`, `decor.js`, `mdl/`, `tex/` | Mô hình và ảnh |
-| `life.js`, `fauna.js`, `people.js` | Dáng đi, sinh vật, con người |
+| `life.js`, `moti.js`, `acts.js`, `fauna.js`, `people.js` | Dáng đi, động tác tay chân, sinh vật, con người |
+| `town.js` | Nhịp sống khu dân cư, trung tâm nghiên cứu, công trình chung |
 | `base.js`, `civ*.js`, `home.js`, `room.js`, `use.js` | Căn cứ, sản xuất, văn hóa, nhà ở, đồ dùng |
 | `play.js`, `flight.js`, `mission.js`, `mini.js`, `quest.js` | Điều khiển, bay, nhiệm vụ, hành trình |
 | `make.js`, `wonder.js` | Tự thiết kế hành tinh, kỳ quan |

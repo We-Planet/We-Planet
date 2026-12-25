@@ -80,7 +80,7 @@ const ageOk=()=>{const A_=AGE[civ.a+1];return A_&&Object.keys(A_.g).every(k=>(ci
 /* ---- Kho hàng của từng căn cứ ---- */
 const capG=(s,w)=>floor((40+s.b.reduce((a,b)=>a+(b.k=='war'&&!b.br?60*uM(b):0),0))*(tk('shf')?1.5:1)),gdO=s=>s.g||(s.g={}),jobs=s=>Math.ceil(s.b.reduce((a,b)=>a+(BD[b.k]&&BD[b.k].jb&&!b.br&&!b.off?BD[b.k].jb:0),0)*(tk('hnd')?.75:1)),effW=(s,v)=>{const j=jobs(s);return j?min(1,s.pop/j):1};
 const craftC=id=>{const L=(RICH[id]||'met sil car').split(' ');return{[L[0]]:2,[L[1]]:1}},recI=(b,id)=>b.k=='crf'?craftC(id):BD[b.k].pr.i,recT=(b,id)=>{if(b.k=='frm'){const c=CROP[b.cr||'let'];return c.t/(c.w.split(' ').includes(id)?1.35:1)/(tk('rot')?1.3:1)}const p=BD[b.k].pr;return p.t/(/kil|gls/.test(b.k)&&tk('kln')||/smt|asm/.test(b.k)&&tk('alo')?1.3:b.k=='chp'&&tk('cln')?1.4:1)};
-const boost=s=>s.fs&&Date.now()-s.fs<6e5?1.25:1;
+const boost=s=>(s.fs&&Date.now()-s.fs<6e5?1.25:1)*(rsHas(s,'fit')?1.1:1);
 /* tình trạng một nhà máy: [mã, câu ngắn, thứ đang thiếu] */
 function prodSt(b,s,id,v,cp){const d=BD[b.k],p=d.pr;if(b.br)return['bad','Đang hỏng'];if(b.off)return['off','Đang nghỉ'];if(!p)return['ok',''];if(d.pw&&v.e<=0)return['bad','Chưa có điện'];if(d.jb&&s.pop<1)return['bad','Chưa có người làm'];const I=recI(b,id),g=gdO(s);for(const k in I)if((g[k]||0)<I[k])return['bad',`Thiếu ${RES[k].toLowerCase()}`,k];if(p.o!='raw'&&p.o!='kn'&&(g[p.o]||0)>=cp)return['full','Kho đầy',p.o];if(p.o=='raw'&&(RICH[id]||'').split(' ').slice(0,3).every(k=>(g[k]||0)>=cp))return['full','Kho đầy'];const e=min(d.pw?v.e:1,d.jb?effW(s,v):1);return e<.99?['slow',v.e<1&&d.pw?'Chạy chậm, thiếu điện':'Chạy chậm, thiếu người']:['ok','Đang chạy']}
 let rawI=0;

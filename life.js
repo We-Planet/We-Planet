@@ -1,37 +1,5 @@
 /* ---- Chuyển động: phi hành gia và sinh vật bước theo quãng đường thật, bàn chân bám đất ---- */
 const sst=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x)},spring=(o,k,to,w,z,dt)=>{const n=max(1,Math.ceil(dt/.02)),h=dt/n;for(let i=0;i<n;i++){o[k+'v']=(o[k+'v']||0)+((to-o[k])*w*w-(o[k+'v']||0)*2*z*w)*h;o[k]+=o[k+'v']*h}return o[k]};
-/* bàn chân trong một chu kỳ: u<b là đang trụ (lùi đều theo thân), còn lại là đưa chân; f>0 phía trước */
-function footAt(u,b,T,lift,run){u=((u%1)+1)%1;if(u<b){const k=u/b;return{f:T*(.5-k),y:0,p:k<.14?(1-k/.14)*.3:k>.6?-Math.pow((k-.6)/.4,1.6)*(.55+.25*run):0,s:1-abs(k*2-1),st:1}}const v=(u-b)/(1-b),e=sst(0,1,v);return{f:T*(-.5+e)+T*.1*sin(v*PI)*v,y:lift*sin(PI*Math.pow(v,.78+.1*run)),p:mix(-(.55+.25*run),.32,sst(.1,.85,v)),s:0,st:0}}
-/* phi hành gia trong bộ áo thật: r là khung xương 12 khớp */
-function suitGait(r,g,jc){const b=r.bones,B=n=>b[n].rotation,L1=.3625,L2=.352,S={y:0,ln:0,ro:0,ax:0,lk:0,lt:0};let w=0,av=0,ph=rnd()*9,lsp=0,lf=null,air0=0,idle=rnd()*20,md={c:0,s:0,m:0,h:0},lz=0;const hp=V(),R_=new T3.Quaternion,E_=new T3.Euler(0,0,0,'XYZ');for(const i of[0,1])b[i].rotation.order='YXZ';
- return(dt,sp,air,jet,scan,mode,gr=9)=>{dt=min(dt,.05);const k=min(1,dt*9),lo=clamp(1-gr/9.8,0,.84),t=tU.value;const sit=mode=='sit',fly=air&&!sit;w+=((air||sit?0:sst(.05,1.1,sp))-w)*min(1,dt*7);av+=((fly?1:0)-av)*min(1,dt*(fly?7:12));for(const[q,n]of[['c','carry'],['s','sit'],['m','mine']])md[q]+=((mode==n?1:0)-md[q])*min(1,dt*7);md.h+=((scan?1:0)-md.h)*min(1,dt*7);
-  const run=sst(2.2,7,sp),T=clamp(.34+sp*.17,.34,mix(1.02,1.16,lo)),be=mix(.62,.34,sst(1.2,5.5,sp))-lo*.1*sst(1,4,sp),fq=sp*be/T;ph+=dt*max(fq,.0);
-  // gia tốc và quay người: nghiêng theo quán tính
-  const fa=g.rotation.y;let tr=0;if(lf!=null&&dt>0)tr=clamp(dAng(fa,lf)/dt,-4,4);lf=fa;const ac=clamp((sp-lsp)/max(dt,.001),-14,14);lsp=sp;spring(S,'ln',clamp(ac*.014,-.16,.16)*(1-av),9,.8,dt);spring(S,'ro',clamp(tr*sp*.012,-.2,.2),8,.8,dt);
-  if(air0&&!air){S.yv=(S.yv||0)-1.5-lo*.4}air0=air;spring(S,'y',0,15,.42,dt);idle+=dt;
-  // đứng yên: thở, đổi chân trụ, nhìn quanh
-  const wi=(1-w)*(1-av)*(1-md.s),sh=sin(idle*.43)+.45*sin(idle*.71+1),sw=clamp(sh*1.3,-1,1),br=sin(idle*1.75);lz-=dt;if(lz<0){lz=2.6+rnd()*4;S.lt=rnd()<.3?0:(rnd()-.5)*1.1}spring(S,'lk',S.lt*wi,2.6,.95,dt);
-  const lift=(.13+.2*run+.05*lo),c1=cos(ph*TAU*2),bob=run>.35?-c1*(.035+.03*run+lo*.075):c1*.024;
-  const F=[0,1].map(i=>footAt(ph+i*.5,be,T,lift,run)),hy=(run>.35?-.075-.02*run:-.028)+bob;
-  const py=hy*w+(-.004+br*.003-abs(sw)*.006)*wi+S.y-av*.0-md.s*.42-md.m*.1,px=(F[0].s-F[1].s)*-.0*w+(F[0].s-F[1].s)*.032*w*(1-run*.6)+sw*.032*wi;
-  const yaw=(F[0].f-F[1].f)*.13*w,rol=(F[1].s-F[0].s)*.05*w-sw*.045*wi;
-  r.root.position.set(px,0,0);b[0].position.set(0,.93+py,-.02);B(0).set(-(.035+.05*run)*w-md.m*.1,yaw,rol);
-  E_.set(B(0).x,B(0).y,B(0).z,'YXZ');R_.setFromEuler(E_).conjugate();
-  for(const i of[0,1]){const o=i?-1:1,f=F[i];// bàn chân mục tiêu trong hệ gốc
-   const fx=o*mix(.165+.02*(1-w),.115-.03*run,w)-px+(i==(sw>0?1:0)?o*.02*wi:0),fz=-.01-f.f*w-(i?-.045:.05)*wi*o*(1),fy=.17+f.y*w;hp.set(o*.14,-.05,-.01);const d=V(fx,fy-(.93+py),fz).applyQuaternion(R_).sub(hp);const D=clamp(d.length(),.34,L1+L2-.0025),kn=PI-Math.acos(clamp((L1*L1+L2*L2-D*D)/(2*L1*L2),-1,1)),th=atan2(-d.z,-d.y)+Math.acos(clamp((L1*L1+D*D-L2*L2)/(2*L1*D),-1,1)),ab=atan2(d.x,hypot(d.y,d.z))-o*.105;
-   const hA=mix(mix(th,(i?.75:.2)+sin(t*2.2+i*2)*.08,av),1.42,md.s),kA=mix(mix(-kn,i?-1.15:-.5,av),-1.4,md.s);B(6+i*2).set(hA,0,mix(ab,o*.05,av));B(7+i*2).set(kA,0,0);B(10+i).x=mix(mix(f.p*w,-.35,av)-(hA+kA)*(1-av*.6)-B(0).x*(1-av),0,md.s)}
-  // thân và tay: vai ngược pha với hông, tay trễ nhẹ, khuỷu gập nhiều hơn khi chạy
-  const cy=yaw*-1.9;B(1).set(.105*(1-md.m)*(1-.6*run*w)-(.03+.13*run)*w-S.ln+.018*br*wi*.5-md.m*.24-av*.08+md.c*.05,cy+S.lk*.42,-rol*1.25+S.ro+sw*.02*wi);
-  for(const i of[0,1]){const o=i?-1:1,bs=-.72+.05*sin(idle*.8+i*2)*wi;
-   const ck=cos((ph+i*.5)*TAU-be*PI);/* 1 khi chân cùng bên ở giữa pha trụ... tay đi ngược chân */const fw=sin((ph+i*.5)*TAU-be*PI);let sx=bs+fw*(.34+.26*run)*w-.06*run*w,ex=.3+.05*sin(idle*.9+i)*wi+(.16+.72*run+fw*(.16+.2*run))*w,sz=o*(.1+.05*run*w+lo*.1*w+.012*br*wi+.03*wi*(sw*o>0?1:0)),hx=.18+.1*sin((ph+i*.5)*TAU-be*PI-1)*w;
-   const A=av*(1-md.c);sx=mix(sx,-.3+(i?.3:-.1)+sin(t*2.6+i*2)*.08,A);ex=mix(ex,.55,A);sz=mix(sz,o*(.62+sin(t*2.1)*.06),A);
-   if(i){sx=mix(sx,.5,md.h);ex=mix(ex,.55+sin(t*3)*.05,md.h);sz=mix(sz,.1,md.h)}
-   sx=mix(sx,-.38,md.c);ex=mix(ex,.95,md.c);sz=mix(sz,-o*.02,md.c);hx=mix(hx,.1,md.c);
-   sx=mix(sx,i?-.2+sin(t*19)*.12:-.35,md.m);ex=mix(ex,i?.75+sin(t*19+1)*.2:.9,md.m);
-   sx=mix(sx,-.42,md.s);ex=mix(ex,.75,md.s);sz=mix(sz,-o*.02,md.s);b[2+i*2].rotation.order='ZXY';B(2+i*2).set(sx,0,sz);B(3+i*2).set(ex,-o*.12*run*w,0);B(13+i).x=hx}
-  // đầu giữ hướng nhìn, bù lại lắc của thân
-  B(12).set(clamp(.2-(B(1).x-.105)*.55-B(0).x*.3-(md.m*.22)+sin(idle*.5)*.03*wi,-.2,.34),clamp(-(B(0).y+B(1).y)*.7+S.lk*.75+clamp(tr*.09,-.3,.3),-.55,.55),-(B(0).z+B(1).z)*.5);
-  jc.forEach(j=>{j.visible=!!jet;j.scale.set(1,.7+Math.random()*.7,1)})}}
 /* ---- Khối thân liền: nội suy đường sống qua các mặt cắt ---- */
 const cr4=(a,b,c,d,t)=>.5*(2*b+(c-a)*t+(2*a-5*b+4*c-d)*t*t+(3*b-a-3*c+d)*t*t*t);
 /* P: [x,y,z,rộng,cao]; o.c màu, o.g phần phát sáng */
