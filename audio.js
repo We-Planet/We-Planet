@@ -91,7 +91,7 @@ const STY={
 const THM=[[0,4,1],[1,7,1],[2,8,1],[3,9,4],[8,11,1.5],[9.5,9,.5],[10,8,1],[11,7,4],[16,5,1],[17,7,1],[18,8,1],[19,9,2.5],[22,8,1],[23,7,1],[24,7,5]],RH=[[0,1.5,3,4],[0,2,3,4,6],[0,1,2,4],[0,3,4,5.5],[1,2,3,5],[0,4],[0,.5,1,3,5]];
 const IDG={europa:'ice',ganymede:'ice',callisto:'ice',enceladus:'ice',triton:'ice',pluto:'ice',haumea:'ice',miranda:'ice',uranus:'ice',mars:'dust',titan:'sea',psr:'odd',hd189:'storm',trappist:'odd',iapetus:'void',venus:'lava',earth:'home'};
 const E={w:null,L:0,rm:0,rc:0,sg:[],g:.5,inn:0},M={st:'',S:null,pos:0,sec:0,t:0,off:0,prog:0,mel:[],ch:0};
-const kindOf=w=>{const l=w.land;return IDG[w.id]||(l.kind=='cloud'?'storm':l.kind=='ocean'?'sea':l.lava?'lava':l.trees?'life':l.water?'sea':l.fog?'dust':'void')},want=()=>E.rc?'race':E.rm?'room':E.w&&E.w.land?kindOf(E.w):mode=='intro'?'home':'sp'+Math.min(4,E.L);
+const kindOf=w=>{const l=w.land;return IDG[w.id]||(l.kind=='cloud'?'storm':l.kind=='ocean'?'sea':l.lava?'lava':l.trees?'life':l.water?'sea':l.fog?'dust':'void')},want=()=>E.rc?'race':E.rm?'room':E.mu&&E.w?E.mu:E.w&&E.w.land?kindOf(E.w):mode=='intro'?'home':'sp'+Math.min(4,E.L);
 const seedOf=s=>{let h=7;for(const x of s)h=(h*31+x.charCodeAt(0))%2147483647;return()=>(h=h*16807%2147483647)/2147483647};
 const dg=d=>{const s=SC[M.S.s],o=Math.floor(d/7);return M.S.k+M.off+s[d-o*7]+12*o};
 function setSt(k){if(M.st==k)return;const old=mg;mg=gain(0,mus);const t=c.currentTime;mg.gain.setTargetAtTime(1,t+(M.st?.9:0),.5);if(M.st){old.gain.setTargetAtTime(0,t,.5);setTimeout(()=>old.disconnect(),6e3)}M.st=k;M.S=STY[k];const id=k=='room'||k=='race'||!E.w?k:E.w.id,r=seedOf(id+'.');for(let i=0;i<4;i++)r();M.off=/^(sp|room|race|home)/.test(k)?0:Math.floor(r()*6)-2;M.prog=Math.floor(r()*M.S.p.length);
@@ -126,7 +126,7 @@ let gu=0,guT=0;function amb(){if(E.rm||!E.w||!E.w.land)return;const l=E.w.land,t
 const live=()=>c&&c.state=='running',ok=()=>c&&A.on&&live(),set=(p,v,t=.6)=>p.setTargetAtTime(v,c.currentTime,t);
 A.vol=()=>{store.set('vol',A.v);if(!c)return;set(mus.gain,A.on?A.v.m*1.8:0,.25);set(sfx.gain,A.on?A.v.e:0,.15)};
 A.toggle=on=>{A.on=on;store.set('snd',on);if(on&&!c){try{init()}catch{A.on=false;return}timer=setInterval(sched,300)}c?.resume?.().catch(()=>{});if(c){A.vol();sched()}};
-A.mood=l=>{E.L=l};A.pause=h=>{if(c&&A.on)(h?c.suspend():c.resume()).catch(()=>{})};
+A.mood=l=>{E.L=l};A.mus=k=>{E.mu=k};A.pause=h=>{if(c&&A.on)(h?c.suspend():c.resume()).catch(()=>{})};
 A.env=w=>{E.w=w||null;E.dk=0;if(!c)return;const l=w&&w.land,cl=l&&l.kind=='cloud',z=(k,v)=>env[k]&&set(env[k].g.gain,v,1);E.wv=!l||!l.fog?0:cl?.13+(l.wind||0)*.03:.11;z('wind',E.wv);z('wis',E.wv*.1);env.wind.b.frequency.setTargetAtTime(cl?300+(l.wind||0)*130:360,c.currentTime,1);z('leaf',l&&l.trees?.04:0);z('low',!l?0:l.plume?.6:l.lava?.7:cl?.2:.035);z('hiss',l&&l.part&&l.part[0]=='rain'?(l.wind?.13:.05):0);z('wave',l&&l.water?.13:0);z('fire',l&&l.lava?.05:0);z('bug',l&&l.trees&&w.id!='earth'?.02:0);airF()};
 /* nơi không có không khí: tiếng ngoài chỉ truyền qua bộ đồ nên đục và nhỏ; trong nhà thì nghe bên ngoài rất xa */
 const airF=()=>{const l=E.w&&E.w.land,v=l&&!l.fog;wlf.frequency.setTargetAtTime(E.rm?420:v?1050:2e4,c.currentTime,.3);set(wld.gain,E.rm?.35:v?.8:1,.3)};

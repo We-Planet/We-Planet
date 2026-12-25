@@ -37,10 +37,12 @@ fs.mkdirSync(DATA, { recursive: true });
 for (const f of fs.readdirSync(DATA)) { const m = /^([a-f0-9]{24})\.json$/.exec(f); if (m) try { const u = JSON.parse(fs.readFileSync(path.join(DATA, f), 'utf8')); if (u && u.docs) users.set(m[1], u) } catch { console.error('Bỏ qua tệp hỏng', f) } }
 function save() { for (const id of dirty) { const f = path.join(DATA, id + '.json'); try { fs.writeFileSync(f + '.tmp', JSON.stringify(users.get(id))); fs.renameSync(f + '.tmp', f); dirty.delete(id) } catch (e) { console.error('Chưa ghi được', e.code) } } }
 setInterval(save, 4000).unref();
-/* ai được đọc, ai được ghi: thẻ thì ai cũng đọc, tin nhắn chỉ hai người, phần riêng chỉ chính chủ */
+/* pl là thẻ người chơi, gw là phần mỗi người góp cho Bến Chung */
+const COL = ['pl', 'gw'];
+/* ai được đọc, ai được ghi: thẻ và phần góp thì ai cũng đọc, tin nhắn chỉ hai người, phần riêng chỉ chính chủ */
 function rule(p) {
   const s = typeof p == 'string' ? p.split('/') : []; if (!s.every(x => SEG.test(x) && x != '.' && x != '..')) return null;
-  if (s.length == 2 && s[0] == 'pl' && ID.test(s[1])) return { own: s[1], read: () => true };
+  if (s.length == 2 && COL.includes(s[0]) && ID.test(s[1])) return { own: s[1], read: () => true };
   if (s.length == 4 && s[0] == 'ms' && s[2] == 'to' && ID.test(s[1]) && ID.test(s[3])) return { own: s[1], read: me => me == s[1] || me == s[3] };
   if (s.length == 4 && s[0] == 'data' && s[1] == 'users' && ID.test(s[2])) return { own: s[2], read: me => me == s[2] };
   return null;
@@ -54,7 +56,7 @@ function setD(me, p, v) {
     if (!plain(v)) return 'invalid_argument'; const n = Buffer.byteLength(JSON.stringify(v)); if (n > MAX.doc) return 'invalid_argument';
     const o = { ...u.docs, [p]: v }; if (Object.keys(o).length > MAX.docs || Buffer.byteLength(JSON.stringify(o)) > MAX.user) return 'quota_exceeded'; u.docs[p] = v
   }
-  dirty.add(me); for (const c of conns) for (const [q, s] of c.subs) if (s.p == p) { if (r.read(c.id)) tx(c, { t: 'doc', q, v }) } else if (s.col == 'pl' && p.startsWith('pl/')) tx(c, { t: 'col', q, d: [[r.own, v]] });
+  dirty.add(me); for (const c of conns) for (const [q, s] of c.subs) if (s.p == p) { if (r.read(c.id)) tx(c, { t: 'doc', q, v }) } else if (s.col && p.startsWith(s.col + '/')) tx(c, { t: 'col', q, d: [[r.own, v]] });
   return '';
 }
 
@@ -84,7 +86,7 @@ const H = {
   list(c, m) { const u = users.get(c.id), pre = `data/users/${c.id}/`; tx(c, { t: 'r', q: m.q, d: m.p + '/' == pre ? Object.entries(u.docs).filter(([k]) => k.startsWith(pre)).map(([k, v]) => [k.slice(pre.length), v]) : [] }) },
   sub(c, m) {
     if (c.subs.size >= 64 || !Number.isSafeInteger(m.q)) return tx(c, { t: 'end', q: m.q });
-    if (m.col == 'pl') { c.subs.set(m.q, { col: 'pl' }); const L = []; for (const [id, u] of users) { const d = u.docs['pl/' + id]; if (d) L.push([id, d]) } L.sort((a, b) => (b[1].t || 0) - (a[1].t || 0)); return tx(c, { t: 'col', q: m.q, d: L.slice(0, 200), first: 1 }) }
+    if (COL.includes(m.col)) { c.subs.set(m.q, { col: m.col }); const L = []; for (const [id, u] of users) { const d = u.docs[m.col + '/' + id]; if (d) L.push([id, d]) } L.sort((a, b) => (b[1].t || 0) - (a[1].t || 0)); return tx(c, { t: 'col', q: m.q, d: L.slice(0, 200), first: 1 }) }
     const r = rule(m.p); if (!r || !r.read(c.id)) return tx(c, { t: 'end', q: m.q }); c.subs.set(m.q, { p: m.p }); tx(c, { t: 'doc', q: m.q, v: getD(m.p) });
   },
   unsub(c, m) { c.subs.delete(m.q) }

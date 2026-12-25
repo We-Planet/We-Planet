@@ -10,6 +10,7 @@ Game khám phá vũ trụ 3D bằng tiếng Việt, chạy ngay trên trình duy
 - Vào xưởng năng lượng, mỗi thế giới một nguồn riêng: phân hạch, địa nhiệt, thủy triều, gió, nhiệt mặt trời hoặc mêtan; khởi động tua bin, thử hồ quang, thay ô pin và giữ lưới điện ở 50 Hz.
 - Tự thiết kế tối đa ba hành tinh riêng: đất, nước, bầu trời, cây, thú, trọng lực, kỳ quan. Chép mã thiết kế gửi cho bạn bè.
 - Chơi cùng người thật: gặp nhau trên cùng hành tinh, trò chuyện, kết bạn, nhắn tin, tặng quà, đua vòng sáng, nhặt sao, ghé hành tinh của nhau và đóng dấu lưu bút.
+- Bến Chung là một thế giới dùng chung cho mọi người chơi. Cùng góp vật liệu để trạm trung chuyển, trạm phát sóng, trạm viễn thông và xưởng công nghệ chế tạo lên bậc; rủ nhau lên tàu, phát lời và nhạc, dán lời nhắn, phóng vệ tinh, lắp ráp chung. Mỗi người dựng được 24 công trình cho người khác ghé xem.
 
 ## Chơi một mình
 
@@ -36,7 +37,7 @@ Mở <http://localhost:8080>. Người khác vào cùng địa chỉ sẽ thấy
 | Biến | Mặc định | Ý nghĩa |
 | --- | --- | --- |
 | `PORT` | `8080` | Cổng |
-| `DATA` | `server/data` | Nơi lưu thẻ người chơi, tin nhắn đã khóa và bản lưu |
+| `DATA` | `server/data` | Nơi lưu thẻ người chơi, phần góp ở Bến Chung, tin nhắn đã khóa và bản lưu |
 | `ORIGIN` | cùng tên miền | Các tên miền được phép nối vào, cách nhau bằng dấu phẩy |
 | `TRUST_PROXY` | trống | Đặt `1` khi chạy sau proxy, để bỏ giới hạn số kết nối trên mỗi địa chỉ IP |
 
@@ -61,6 +62,7 @@ Các tệp `.js` nạp theo thứ tự trong `index.html` và dùng chung một 
 | `orbit.js` | Bên trong Trạm Vũ trụ Quốc tế |
 | `waste.js` | Rác, thùng phân loại, robot gom rác, khu tái chế và xưởng năng lượng nhìn từ ngoài |
 | `hall.js` | Bên trong khu tái chế và xưởng năng lượng, 13 trạm thao tác |
+| `bay.js`, `port.js` | Bến Chung: điểm góp và dữ liệu chung, bốn trạm, lắp ráp, chuyến tàu chung |
 | `base.js`, `civ*.js`, `home.js`, `room.js`, `use.js` | Căn cứ, sản xuất, văn hóa, nhà ở, đồ dùng |
 | `play.js`, `flight.js`, `mission.js`, `mini.js`, `quest.js` | Điều khiển, bay, nhiệm vụ, hành trình |
 | `make.js`, `wonder.js` | Tự thiết kế hành tinh, kỳ quan |

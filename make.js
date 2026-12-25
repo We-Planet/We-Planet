@@ -39,7 +39,7 @@ function mkW(id,D,own){const G=GRD[D.g],as=G[1],c=GCL[D.c],s=SKC[D.s],wt=WAT[D.w
  {const C_=CUL[as].slice();C_[0]='Người '+D.n;C_[6]=C_[6]||'';hid(CUL,id,C_)}
  hid(HZ,id,brth(D)?{k:'',v:0,o:0}:{k:D.p==1?'gust':G[2].lava?'heat':D.g==3||D.g==8||D.p==3?'cold':'',v:a?.3:.5});
  hid(POI,id,[['Điểm nhìn đầu tiên','Từ đây thấy trọn '+D.n+'. Chưa bản đồ nào có tên chỗ này.','rock'],['Trạm đo cũ',`Trọng lực ${Math.round(GVT[D.gv][1]/9.8*100)}% so với Trái Đất. ${brth(D)?'Không khí thở được, không cần bình oxy.':a?'Có khí quyển, nhưng chưa thở được.':'Không có khí quyển, trời lúc nào cũng thấy sao.'}`,'sensor'],['Chỗ có thể dựng làng',D.w?'Gần nước, đất bằng, gió không mạnh.':'Khuất gió, đất chắc, đào xuống là có vật liệu.','rock']]);return w}
-const MYW=()=>[...MYI,'gx'].map(i=>by[i]).filter(Boolean),Wl=l=>l?W.filter(w=>w.l==l):[...W.filter(w=>!w.l),...MYW()];
+const MYW=()=>[...MYI,'gx','co'].map(i=>by[i]).filter(Boolean),Wl=l=>l?W.filter(w=>w.l==l):[...W.filter(w=>!w.l),...MYW()];
 for(const i of MYI)if(myD[i])mkW(i,myD[i]=dsgn(myD[i]));
 /* đặt vào Hệ Mặt Trời, thay khi bản thiết kế đổi */
 function myUp(S,dt){for(const w of MYW()){if(!w.o){if(w.o0){S.s.remove(w.o0);w.o0=null}w.o=planet(w,w.r,V());S.s.add(w.o);if(w.id!='gx'&&!by[w.id].ln){const L_=orbit(w.a,.12);S.s.add(L_);myLn[w.id]?.parent?.remove(myLn[w.id]);myLn[w.id]=L_}lights(w)}const a=w.ph+orbT*w.sp*.12;w.o.position.set(cos(a)*w.a,w.id=='gx'?6:2.5,-sin(a)*w.a);const u=w.o.userData;u.b.rotation.y+=dt*u.spin*.5;if(u.rc)w.o.getWorldPosition(u.rc);if(u.pc)u.pc.copy(w.o.position)}}
