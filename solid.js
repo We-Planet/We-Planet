@@ -51,3 +51,19 @@ function clSmall(q,x,z,y,dt){const P=q.P;let nx=0,nz=0,hit=0;if(!q.bmn||(q.bmt=(
 
 /* dân cư cũng tránh đúng hình công trình, đi men theo tường; đang tới chỗ ngồi hay chỗ làm thì cho lại gần */
 function clFolk(q,f,x,z){let L=null;for(const e of q.bl)if(e.cl&&e.cl.f&&abs(e.b.x-x)<e.cl.r+.6&&abs(e.b.z-z)<e.cl.r+.6)(L=L||[]).push(e.cl);if(!L)return null;const t=f.gt&&f.gt.x!=null?f.gt:{x:f.tx,z:f.tz};const near=hypot(t.x-x,t.z-z)<1.1,fr=!f.gt&&!f.se;if(near&&!fr)return null;const c=clPush(q,x,z,f.y,-.1,L);if(!c[4])return null;/* dạo chơi mà điểm tới nằm sát tường: coi như đã tới, đứng lại */if(near){f.tx=c[0];f.tz=c[1];return c}const l=hypot(c[2],c[3])||1,nx=c[2]/l,nz=c[3]/l,tx=-nz,tz=nx,s=(t.x-x)*tx+(t.z-z)*tz<0?-1:1,k=.018*(f.sp||0);return[c[0]+tx*s*k,c[1]+tz*s*k]}
+
+/* ---- Tìm đường vòng khi đi thẳng tới chỗ chạm mà bị kẹt giữa các vật ---- */
+/* ô vuông quanh hai đầu, tìm đường ngắn nhất rồi bỏ các điểm thừa; trả về [[x,z],...] hoặc null */
+function gPath(q,gx,gz,ng=.06){const P=q.P,S=.75,mg=15,x0=min(P.x,gx)-mg,z0=min(P.z,gz)-mg,W=Math.ceil((max(P.x,gx)+mg-x0)/S)+1,H=Math.ceil((max(P.z,gz)+mg-z0)/S)+1;if(W*H>32000||!q.cl)return null;
+ const N=[],R=[],in_=(x,z,r)=>x>x0-r&&x<x0+W*S+r&&z>z0-r&&z<z0+H*S+r,go=e=>{if(!in_(e.cx,e.cz,e.r))return;if(e.f===undefined)R.push([e.cx,e.cz,e.r*.72+.35+ng]);else if(e.f)N.push(e)};for(const e of q.cl)if(!e.w||e.g.parent==q.s)go(e);for(const e of q.bl||[])if(!(e.g.scale.x<.99))go(clBld(q,e));for(const e of q.ob||[])if(e.g&&e.b&&e.d&&!(e.g.scale.x<.99))go(clBld(q,e));
+ for(const s of q.solid)if(in_(s[0],s[1],s[2])&&!N.some(e=>hypot(s[0]-e.cx,s[1]-e.cz)<e.r*.75))R.push([s[0],s[1],(s.cr||s[2])+.35+ng]);
+ const wl=q.l.water&&(q.carry||q.ride)?q.l.water[1]-.55:-1e9,dk=q.l.deck?q.l.deck-1:229,B=new Int8Array(W*H).fill(-1),bad=(x,z)=>{if(hypot(x,z)>dk)return 1;for(const r of R)if(abs(x-r[0])<r[2]&&hypot(x-r[0],z-r[1])<r[2])return 1;const y=height(q.l,x,z);return y<wl||clPush(q,x,z,y,ng,N)[4]?1:0},blk=i=>B[i]<0?B[i]=bad(x0+i%W*S,z0+((i/W)|0)*S):B[i];
+ const id=(x,z)=>clamp(Math.round((z-z0)/S),0,H-1)*W+clamp(Math.round((x-x0)/S),0,W-1),A=id(P.x,P.z),E=id(gx,gz),ex=E%W,ez=(E/W)|0,h=i=>{const a=abs(i%W-ex),b=abs(((i/W)|0)-ez);return max(a,b)+.414*min(a,b)};
+ const g=new Float32Array(W*H).fill(1e9),fr=new Int32Array(W*H).fill(-1),dn=new Uint8Array(W*H),Q=[[h(A),A]];g[A]=0;let bi=A,bh=h(A);
+ const up=e=>{let i=Q.push(e)-1;while(i){const p=(i-1)>>1;if(Q[p][0]<=Q[i][0])break;[Q[p],Q[i]]=[Q[i],Q[p]];i=p}},pop=()=>{const r=Q[0],l=Q.pop();if(Q.length){Q[0]=l;let i=0;for(;;){let k=2*i+1;if(k>=Q.length)break;if(k+1<Q.length&&Q[k+1][0]<Q[k][0])k++;if(Q[i][0]<=Q[k][0])break;[Q[k],Q[i]]=[Q[i],Q[k]];i=k}}return r};
+ while(Q.length){const i=pop()[1];if(dn[i])continue;dn[i]=1;const hi=h(i);if(hi<bh){bh=hi;bi=i}if(i==E)break;const x=i%W,z=(i/W)|0;for(let a=-1;a<2;a++)for(let b=-1;b<2;b++){if(!a&&!b)continue;const u=x+a,v=z+b;if(u<0||v<0||u>=W||v>=H)continue;const j=v*W+u;if(dn[j]||blk(j)||a&&b&&(blk(z*W+u)||blk(v*W+x)))continue;const c=g[i]+(a&&b?1.414:1);if(c<g[j]){g[j]=c;fr[j]=i;up([c+h(j),j])}}}
+ if(bi==A)return null;const L=[];for(let i=bi;i>=0;i=fr[i])L.unshift([x0+i%W*S,z0+((i/W)|0)*S]);const see=(a,b)=>{const n=Math.ceil(hypot(a[0]-b[0],a[1]-b[1])/.4);for(let i=1;i<n;i++)if(bad(mix(a[0],b[0],i/n),mix(a[1],b[1],i/n)))return 0;return 1};
+ const O=[];let i=0;while(i<L.length-1){let j=min(L.length-1,i+26);while(j>i+1&&!see(L[i],L[j]))j--;O.push(L[j]);i=j}if(bi==E)O[O.length-1]=[gx,gz];return O}
+/* gọi mỗi khung khi đang tự đi: trả về điểm cần hướng tới lúc này */
+function gAim(q,G,d,dt){const P=q.P;if(d<(G.bd??1e9)-.8){G.bd=d;G.bt=0}else G.bt=(G.bt||0)+dt;if(G.bt>1.5&&!P.air&&(G.pn||0)<4){G.pn=(G.pn||0)+1;G.bt=G.w?-1:-3;G.w=gPath(q,G.x,G.z,q.ride?.8:.06);P.ht=0;P.eh=0;P.en=0}
+ const w=G.w;if(!w)return G;while(w.length&&hypot(w[0][0]-P.x,w[0][1]-P.z)<(q.ride?1.6:.6)){w.shift();G.bt=min(G.bt,-2)}if(!w.length){G.w=null;G.bd=d;return G}return{x:w[0][0],z:w[0][1]}}

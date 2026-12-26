@@ -99,5 +99,5 @@ async function soBoot(){if(!window.claude?.use)return;try{const[u,db]=await Prom
 function soTick(dt){if(soH>0&&(soH-=dt)<=0){soH=0;soSave()}coOff();if(CO.q>0&&(CO.q-=dt)<=0){CO.q=0;coSave()}if((SO.t-=dt)<0){SO.t=20;if(!CO.q)CO.q=1;soSave();for(const[i,v]of SO.iv)if(Date.now()-v.t>12e4)SO.iv.delete(i);/* ở cạnh nhau thì thân dần */if(ls)for(const p of NET.pe.values())if(p.by&&isF(p.by)){FR.l[p.by].k=(FR.l[p.by].k||0)+1;if(FR.l[p.by].k%3==0){FR.l[p.by].n++;store.set('fr',FR)}}tpB()}}
 /* chấm báo trên nút mở bảng ở màn hình chờ và ở nút Chào */
 function tpB(){const n=soBdg();for(const i of['t_fr'])$(i)?.classList.toggle('dot',!!n)}
-function netB(){const b=$('be');if(b)b.hidden=!NET.pe.size}
+function netB(){const b=$('be');if(b)b.hidden=!NET.pe.size&&!wOnL().length}
 netBoot();soBoot();

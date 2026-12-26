@@ -17,6 +17,9 @@ function mnCloth(m){m.onBeforeCompile=s=>{s.vertexShader='attribute vec4 pa;attr
   if(K>1.5&&K<2.5){float s1=aS(.15,sin(y*62.)),s2=aS(.1,sin((a<1.?.25+.195*a:.444+.41*(a-1.))*46.));mc=mix(vC2*min(1.,dot(mc,vec3(1.))/max(.05,dot(mc,vec3(1.)))),mc,mix(s1,s2,ar));}
   if(K>2.5&&K<3.5){float b=aS(1.255,y)*(1.-aS(1.405,y))*(1.-ar),b2=aS(1.27,y)*(1.-aS(1.39,y))*(1.-ar);mc=mix(mix(mc,mc*.72,b),vC2,b2);}
   if(K>3.5&&K<4.5){float b=aS(1.1,a)*(1.-aS(1.32,a))*ar;mc=mix(mc,vec3(.95,.96,.92),b);}
+  if(K>4.5&&K<5.5){vec2 g=mix(vec2(atan(vPo.x,-(vPo.z+.02))*6.4,y*32.),vec2(vPo.x*26.+vPo.z*8.,a*9.),ar);g.x+=mod(floor(g.y),2.)*.5;float d=length(fract(g)-.5);mc=mix(vC2,mc,aS(.23,d));}
+  if(K>5.5&&K<6.5){vec2 g=mix(vec2(atan(vPo.x,-(vPo.z+.02))*2.9,y*17.),vec2(vPo.x*13.+vPo.z*3.,a*5.),ar);vec2 f=abs(fract(g)-.5);float p=aS(.27,f.x),q=aS(.27,f.y),l1=1.-aS(.035,abs(f.x-.13)),l2=1.-aS(.035,abs(f.y-.13));mc=mix(mc,mc*.66,p*.55+q*.55);mc=mix(mc,vC2,max(l1,l2)*.75);}
+  if(K>6.5&&K<7.5){mc=mix(vC2,mc,smoothstep(.72,1.34,ar>.5?1.5-a*.3:y));}
   float th=atan(vPo.x,-(vPo.z+.02));if(nr<.5){float h=(1.-aS(.924,y))*(1.-ar),r=.5+.5*sin(th*62.);float fw=fwidth(th*62.);r=mix(r,.5,clamp(fw*.35-.4,0.,1.));mc=mix(mc,diffuseColor.rgb*mix(.7,.86,r),h);float g_=smoothstep(.918,.924,y)*(1.-smoothstep(.924,.932,y))*(1.-ar);mc*=1.-.18*g_;}
   float cf=aS(1.865,a)*ar;mc=mix(mc,diffuseColor.rgb*.72,cf);float gc=smoothstep(1.845,1.865,a)*(1.-smoothstep(1.865,1.885,a))*ar;mc*=1.-.16*gc;
   float co=aS(1.516,y)*(1.-ar);mc=mix(mc,nr>.5?mix(diffuseColor.rgb,vec3(1.),.1):diffuseColor.rgb*.74,co);
