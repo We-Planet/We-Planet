@@ -187,7 +187,12 @@ function openSpec(q,o){const s=bs_(q.w.id),d=SPEC[q.w.id];s.sp=1;bsS(q.w.id);sta
 const expl=w=>{const s=bs_(w.id),a=(store.get('p_'+w.id)||[]).length;return{n:a+s.cap.length+(s.sp?1:0)+(s.tm?1:0),of:3+4+(SPEC[w.id]?1:0)+(HASP[w.id]?1:0),a,c:s.cap.length,sp:s.sp,tm:s.tm}};
 const HASP=Object.fromEntries('earth proxima trappist toi700 kep186 psr moon mars ceres pluto triton mercury titan enceladus io venus ganymede callisto iapetus miranda haumea teegarden gj667 lhs1140 kep452'.split(' ').map(k=>[k,1]));
 /* ---- Dân cư ---- */
-function folkAdd(q,x,z,drop){const L=q.fk,i=L.reduce((a,f)=>a+!f.al,0);if(i>=(small()?4:7))return;const g=HZ[q.w.id]?.o===0?person(folkLook(i)):suitUp(ACC[i%5]);const f={g,x,z,y:height(q.l,x,z)+(drop?14:0),f:rnd()*6,sp:0,wt:rnd()*3,n:FOLK[(i*5+q.w.id.length)%FOLK.length],tx:x,tz:z,i};g.position.set(x,f.y,z);q.s.add(g);L.push(f);f.it=addIt(q,{k:'folk',f,ic:'say',x,y:f.y+1.1,z,r:2.2,keep:1});return f}
+/* Thế giới dành cho người chơi thật: chỉ vài dân cư có mặt ngoài trời, có người chơi tới thì dân nhường bớt chỗ.
+   Tổng số dân (s.pop) và mọi mốc phát triển vẫn tính đủ. */
+const npPe=()=>{let n=0;for(const p of NET.pe.values())if(!p.rm)n++;return n},npMax=()=>max(1,(small()?2:3)-npPe());
+function npOut(q,f){jobEnd(f);const i=q.fk.indexOf(f),j=q.it.indexOf(f.it);if(i>=0)q.fk.splice(i,1);if(j>=0)q.it.splice(j,1);f.g.traverse(o=>o.skeleton&&o.skeleton.dispose?.());gone(f.g)}
+function npTick(q){if(q.co||q.fsT>0||!q.bl.length)return;const L=q.fk.filter(f=>!f.al),m=npMax(),P=q.P,s=bs_(q.w.id);if(L.length>m){q.npT=0;const f=L.filter(f=>!f.rq&&!(f.tk>0)).sort((a,b)=>hypot(b.x-P.x,b.z-P.z)-hypot(a.x-P.x,a.z-P.z))[0];if(f)npOut(q,f)}else if(L.length<min(m,s.pop)&&(q.npT=(q.npT||0)+.5)>12){q.npT=0;const e=q.bl.find(e=>e.b.k=='hab')||q.bl[0],a=rnd()*TAU;folkAdd(q,e.b.x+cos(a)*(e.d.r+1),e.b.z+sin(a)*(e.d.r+1))}}
+function folkAdd(q,x,z,drop){const L=q.fk,n_=L.filter(f=>!f.al);let i=0;while(n_.some(f=>f.i==i))i++;if(n_.length>=npMax())return;const g=HZ[q.w.id]?.o===0?person(folkLook(i)):suitUp(ACC[i%5]);const f={g,x,z,y:height(q.l,x,z)+(drop?14:0),f:rnd()*6,sp:0,wt:rnd()*3,n:FOLK[(i*5+q.w.id.length)%FOLK.length],tx:x,tz:z,i};g.position.set(x,f.y,z);q.s.add(g);L.push(f);f.it=addIt(q,{k:'folk',f,ic:'say',x,y:f.y+1.1,z,r:2.2,keep:1});return f}
 /* bệ đỡ loe ra ngoài chân công trình: đẩy người và robot ra khỏi phần thấy được */
 function bFoot(q,x,z,y,m){for(const e of q.bl){const d=e.d;if(d.flat||d.uw||d.gt||e.b.k=='gat')continue;const R=d.r*1.05+m,dx=x-e.b.x,dz=z-e.b.z;if(abs(dx)>R||abs(dz)>R||e.g.position.y-y<.22)continue;const l=hypot(dx,dz);if(l<R&&l>.01){x=e.b.x+dx/l*R;z=e.b.z+dz/l*R}}return[x,z]}
 /* dậm chân tại chỗ thì tìm hướng thoáng rẽ sang vài bước rồi đi tiếp */
@@ -201,7 +206,7 @@ function talk(q,f){if(f.al&&!f.rq)return alTalk(q,f);f.tk=4.5;f.wt=max(f.wt,1);i
 function baseInit(q,demo){const w=q.w,id=w.id;delete BG.pwr0;q.bl=[];q.fk=[];q.up2=0;if(demo){demo.forEach(b=>bPut(q,b));return}const old=!store.get('b_'+id),s=bs_(id);
  if(old&&mDone(id)>0&&!q.l.deck&&!w.co){const pl=(k,a,r)=>{for(let i=0;i<50;i++){const A_=a+(i%2?-1:1)*i*.06,R_=r+(i%6),x=-5+sin(A_)*R_,z=-4-cos(A_)*R_;if(bFit(q,k,x,z)){s.b.push({k,x:+x.toFixed(2),z:+z.toFixed(2),r:.4,t:Date.now()});bPut(q,s.b.at(-1));return}}};pl('sol',-1.3,11);if(mDone(id)>1)pl('hab',.5,12);if(mDone(id)>2)pl('grn',1.1,14);while(s.st<MXS&&goals(w).every(g=>g.ok))s.st++;bsS(id)}else s.b.forEach(b=>BD[b.k]&&bPut(q,b));
  // dân tới thêm trong lúc vắng mặt
- const v=vit(w,s),el=(Date.now()-s.t)/1000;if(v.cap>s.pop)s.pop=min(v.cap,s.pop+floor(el/150));s.t=Date.now();bsS(id);nodes(q);finds(q);for(let i=0;i<min(7,s.pop);i++){const e=q.bl[(i*3)%max(1,q.bl.length)],a=i*2.4;folkAdd(q,(e?e.b.x:-4)+cos(a)*((e?e.d.r:1)+1),(e?e.b.z:-3)+sin(a)*((e?e.d.r:1)+1))}
+ const v=vit(w,s),el=(Date.now()-s.t)/1000;if(v.cap>s.pop)s.pop=min(v.cap,s.pop+floor(el/150));s.t=Date.now();bsS(id);nodes(q);finds(q);for(let i=0;i<min(npMax(),s.pop);i++){const e=q.bl[(i*3)%max(1,q.bl.length)],a=i*2.4;folkAdd(q,(e?e.b.x:-4)+cos(a)*((e?e.d.r:1)+1),(e?e.b.z:-3)+sin(a)*((e?e.d.r:1)+1))}
  civInit(q);townInit(q);mtInit(q);for(let i=0;i<2&&s.tm;i++)if(CR[s.tm])petAt(q,s.tm);q.ev=150+rnd()*120;q.nx=14;litInit(q)}
 function petAt(q,k){const h=q.bl.find(e=>e.b.k=='pet'),p=h?[h.b.x+1.6,0,h.b.z+1.6]:flat(q,.3,9);if(q.cr.some(c=>c.tame))return;const c=CR[k](GEMC[q.w.id]);p[1]=height(q.l,p[0],p[2]);Object.assign(c,{k,x:p[0],y:p[1],z:p[2],hx:p[0],hz:p[2],f:0,wt:2,sp:0,fr:1,tame:1});c.g.position.set(...p);q.s.add(c.g);q.cr.push(c)}
 const airNear=(q,P)=>q.bl&&q.bl.some(e=>!e.b.br&&/hab|bea|dom|grn|inf|tow|med|lib|loc|sch|mus|frm|uhb|uox|ulb/.test(e.b.k)&&hypot(e.b.x-P.x,e.b.z-P.z)<e.d.r+5.5);
@@ -213,6 +218,7 @@ function baseStep(q,dt){const w=q.w,s=bs_(w.id),P=q.P;baseAnim(q,dt);civTick(q,d
  if((q.up2-=dt)>0)return;q.up2=.5;
  for(const e of q.bl){const b=e.b,n=stored(b);e.it.ic=b.br?'tool':b.k=='min'&&n>=3?'box':/grn|usw|ufc/.test(b.k)&&n>=1?'meal':/lab|ulb/.test(b.k)&&n>=3?'gem':b.k=='fab'?'tool':b.k=='tel'?'scope':USE[b.k]?USE[b.k].ic:b.k=='trd'?'box':CVU[b.k]?civIc(q,e):isIn(b.k)?'door':''}
  if(q.fix&&q.fix.b.br&&stk('met')>0&&s.pop>0){q.fxt=(q.fxt||0)+.5;if(q.fxt>45){q.fxt=0;const e=q.fix;for(const b of hB())if(b.h.m.met>0){b.h.m.met--;break}e.b.br=0;q.fix=null;bsS(w.id);hudUp(1);toast(`${ic('tool')}<b>Dân cư đã tự sửa ${e.d.n.toLowerCase()}</b>`)}}else q.fxt=0;
+ npTick(q);
  // dân mới
  const v=vit(w,s);q.vt=v;if(s.pop<v.cap&&(q.nx-=.5)<=0){const pd=q.bl.find(e=>e.b.k=='pad'&&!e.b.br);q.nx=(pd?14:28)/(1+v.cm*.05);s.pop++;s.t=Date.now();bsS(w.id);const e=pd||q.bl.find(e=>e.b.k=='hab')||q.bl[0],a=rnd()*TAU,f=folkAdd(q,e.b.x+cos(a)*(e.d.r+1),e.b.z+sin(a)*(e.d.r+1),!pd);toast(`${ic('suit')}<b>${f?f.n+' đã tới ở':'Thêm một người tới ở'}</b>`);A.fx('ok');hudUp(1);stUp(q)}
  // dân nhờ việc
