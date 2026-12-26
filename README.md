@@ -2,6 +2,8 @@
 
 Game khám phá vũ trụ 3D bằng tiếng Việt, chạy ngay trên trình duyệt điện thoại và máy tính.
 
+**Chơi ngay: <https://we-planet.github.io/We-Planet/>**
+
 ![Căn cứ trên hành tinh mới](thumb.jpg)
 
 - Đáp xuống 36 hành tinh và mặt trăng, đào vật liệu, dựng căn cứ, trồng trọt, sản xuất, mời dân cư tới ở.
