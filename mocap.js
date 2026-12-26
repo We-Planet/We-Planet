@@ -19,6 +19,6 @@ function moS(s,k,o){moG(s.c,k,s.t,s.m,o);if(s.p){moC.copy(o);moG(s.p,k,s.pt,s.pm
 const moC=new T3.Quaternion,moV=[0,0,0],moW=[0,0,0];
 function moUp(b,s,w,o={}){if(!s||w<.002)return;for(let k=1;k<9;k++){const a=k<2?o.b??1:k<3?o.h??1:(o.a??1)*(k==5||k==8?.8:1);if(a>0)b[MOJ[k]].quaternion.slerp(moS(s,k,moA),min(1,w*a))}}
 /* hông: nghiêng, xoay, dồn trọng tâm; hai chân tự tính theo sau */
-function moHip(b,s,w,k=1){if(!s||w<.002)return;moH(s.c,s.t,moV);if(s.m)moV[0]=-moV[0];if(s.p){moH(s.p,s.pt,moW);if(s.pm)moW[0]=-moW[0];for(let i=0;i<3;i++)moV[i]=mix(moW[i],moV[i],s.x)}const q=b[0].position;q.x+=clamp(moV[0]*.8,-.055,.055)*w*k;q.y+=clamp(moV[1],-.3,.004)*w*k;q.z+=clamp(moV[2]*.8,-.05*k,.07*k)*w;b[0].quaternion.slerp(moS(s,0,moA),w*.85)}
+function moHip(b,s,w,k=1){if(!s||w<.002)return;moH(s.c,s.t,moV);if(s.m)moV[0]=-moV[0];if(s.p){moH(s.p,s.pt,moW);if(s.pm)moW[0]=-moW[0];for(let i=0;i<3;i++)moV[i]=mix(moW[i],moV[i],s.x)}const q=b[0].position;q.x+=clamp(moV[0]*.8,-.055,.055)*w*k;q.y+=clamp(moV[1],-.3,.004)*w*k;q.z+=clamp(moV[2]*.8,-.05*k,.07*k)*w;b[0].quaternion.slerp(moS(s,0,moA),w*(k<.65?.6:.85))}
 const MOI=['i1','i2','i5','i3','i6','i4','i7'],MOT=['t3','t1','t4','t2','t5'],moOne=(k,t)=>MO.c[k]?{c:MO.c[k],t,m:0,p:null,x:1}:null;
 MO.load();

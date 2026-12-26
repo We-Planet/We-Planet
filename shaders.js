@@ -80,8 +80,10 @@ for(int i=0;i<130;i++){float r=length(p);if(r<1.){dead=1.;break;}if(r>14.5&&dot(
  p=np;if(al>.97)break;}
 float a=max(al,dead);gl_FragColor=vec4(col,a);}`};
 /* ---------- Bề mặt ---------- */
-const SKYFN=NOISE+`uniform vec3 top,hor,sunD,sunC,halo,cc,sunD2,sunC2;uniform float sunS,sunS2,cloud,stars,aur,t,flash,wind,ringSky,air,uw;uniform vec3 uwc;
-vec3 skyG(vec3 d){if(uw>.5){vec3 q=normalize(vec3(sunD.x*.6,max(sunD.y,.6),sunD.z*.6));return uwc*(mix(.4,1.28,smoothstep(-.7,.75,d.y))+sunC*pow(max(dot(d,q),0.),5.)*.55);}float y=max(d.y,0.);vec3 c=mix(hor,top,1.-exp(-y*3.6));float s=max(dot(d,sunD),0.);float hb=smoothstep(1.7,2.6,hor.r+hor.g+hor.b);c=mix(c,halo,(pow(s,mix(6.,9.,hb))*mix(.5,.2,hb)+pow(s,40.)*mix(.4,.3,hb))*air);if(sunS2>0.)c+=sunC2*pow(max(dot(d,sunD2),0.),50.)*.3;return c+flash*.35;}`;
+const SKYFN=NOISE+`uniform vec3 top,hor,sunD,sunC,halo,cc,sunD2,sunC2;uniform float sunS,sunS2,cloud,stars,aur,t,flash,wind,ringSky,air,uw,uwd;uniform vec3 uwc;
+/* đèn lặn: xuống sâu thì chỉ còn vùng gần người lặn là sáng */
+float lmp(vec3 p,vec3 n){vec3 L=cameraPosition+vec3(0.,.6,0.)-p;float d=length(L);return uwd*2.1*(.22+.78*max(dot(n,L/d),0.))/(1.+d*d*.03);}
+vec3 skyG(vec3 d){if(uw>.5){vec3 q=normalize(vec3(sunD.x*.6,max(sunD.y,.6),sunD.z*.6));return uwc*(mix(.4,1.28,smoothstep(-.7,.75,d.y))+sunC*pow(max(dot(d,q),0.),5.)*.55*(1.-uwd));}float y=max(d.y,0.);vec3 c=mix(hor,top,1.-exp(-y*3.6));float s=max(dot(d,sunD),0.);float hb=smoothstep(1.7,2.6,hor.r+hor.g+hor.b);c=mix(c,halo,(pow(s,mix(6.,9.,hb))*mix(.5,.2,hb)+pow(s,40.)*mix(.4,.3,hb))*air);if(sunS2>0.)c+=sunC2*pow(max(dot(d,sunD2),0.),50.)*.3;return c+flash*.35;}`;
 const SKY={v:`varying vec3 D;varying vec2 W;void main(){W=uv;D=position;vec4 p=projectionMatrix*mat4(mat3(viewMatrix))*vec4(position,1.);gl_Position=p.xyww;}`,
 f:SKYFN+`varying vec3 D;varying vec2 W;uniform sampler2D mw;uniform float mwK;float disc(vec3 d,vec3 s,float z){float a=acos(clamp(dot(d,s),-1.,1.));return smoothstep(z*1.03,z*.97,a);}
 void main(){vec3 d=normalize(D),c=skyG(d);if(uw>.5){gl_FragColor=vec4(c,1.);return;}float y=max(d.y,0.);
@@ -124,7 +126,7 @@ if(lava>.5&&inst<.5){float k=rdg(vec3(P.xz*.035,t*.012));float lv=smoothstep(-am
 if(air<.5)c*=1.+.6*exp(-(1.-dot(-V,sunD))*11.);if(soft>.5){vec2 q=P.xz*.03+vec2(t*.02,t*.008);float a=fb2(q),b=fb2(q*3.7+a*2.+vec2(t*.03,0.)),k=smoothstep(.22,.8,hh*.55+a*.55);c=mix(lo*.75,hi*1.02,k)*(.5+.62*b);n=normalize(n+vec3(a-fb2(q+vec2(.05,0.)),0.,a-fb2(q+vec2(0.,.05)))*3.);}
 float dl=dot(n,sunD);float li=soft>.5?dl*.5+.5:max(dl,0.)*shd(P);vec3 amb=mix(vec3(.078,.076,.084),mix(hor,top,.35)*(soft>.5?.6:.9),air)*(soft>.5?1.:.72+.42*n.y);if(soft<.5)amb+=vec3(1.,.95,.88)*exp(-D*.07)*(.09+.42*max(dot(n,-V),0.))*(1.+air*2.2*(1.-smoothstep(.08,.45,dot(hor,vec3(.33)))));if(inst>.5)amb*=1.45;vec3 col=c*(sunC*li*mix(1.9,1.,air)*(.25+.75*smoothstep(-.05,.12,sunD.y))+amb)+em+flash*c*.8;if(sp+wet>0.&&dl>0.){vec3 hv=normalize(sunD-V);col+=sunC*pow(max(dot(n,hv),0.),42.)*(sp+wet*.5)*li*(.5+.5*cav);}if(sunS2>0.)col+=c*sunC2*max(dot(n,sunD2),0.)*.35;
 if(soft>.5)col+=halo*pow(max(dot(V,sunD),0.),5.)*.22;
-if(uw>.5){float k=max(wl-P.y,0.);vec3 sd=mix(c*2.2,mix(vec3(.78,.7,.52),hi*1.4,.25)*(.72+.45*f),.62*smoothstep(.7,.95,n0.y));col=sd*exp(-k*vec3(.13,.05,.035))*(uwc*1.15+vec3(.24)+sunC*(max(dl,0.)*.32+cst(P.xz)*max(n0.y,.15)*exp(-k*.1)*1.25));}
+if(uw>.5){float k=max(wl-P.y,0.);vec3 sd=mix(c*2.2,mix(vec3(.78,.7,.52),hi*1.4,.25)*(.72+.45*f),.62*smoothstep(.7,.95,n0.y));col=sd*exp(-k*vec3(.13,.05,.035))*(uwc*1.15+vec3(.24)*(1.-.93*uwd)+sunC*(1.-uwd)*(max(dl,0.)*.32+cst(P.xz)*max(n0.y,.15)*exp(-k*.1)*1.25))+sd*lmp(P,n0)*vec3(.82,.95,1.);}
 if(clf>.5||salt>1.5){float L=max(col.r,max(col.g,col.b));if(L>.42)col*=(.42+.36*(1.-exp(-(L-.42)/.7)))/L;}
 float fg=1.-exp(-pow(D*fog,1.25));col=mix(col,skyG(normalize(vec3(V.x,max(V.y,0.)*.4,V.z))),fg);gl_FragColor=vec4(col,1.);}`};
 const WATER={v:`varying vec3 P;uniform float curve;void main(){vec4 q=modelMatrix*vec4(position,1.);P=q.xyz;float d=max(0.,length(q.xz)-170.);q.y-=d*d*curve;gl_Position=projectionMatrix*viewMatrix*q;}`,

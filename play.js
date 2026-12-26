@@ -8,7 +8,7 @@ function donePoi(p){const q=ls,w=q.w,a=store.get('p_'+w.id)||[];p.busy=0;if(!a.i
 const gstNo=o=>ls.w.id=='gx'&&!(o.k=='gbk'||o.k=='bld'&&o.e.b.k=='gbk'||o.k=='fun'||o.k=='won'||o.k=='prb'||o.k=='rover'||o.k=='pod'||o.k=='bld'&&isIn(o.e.b.k)&&!o.e.b.br);
 function use(o){if(o.k=='peer')return pInfo(o.pr);if(o.k=='us')return usOff(ls);if(gstNo(o))return;if(o.k=='co')return coUse(o);if(o.k=='lit')return litUse(ls,o);if(o.k=='gbk'||o.k=='bld'&&o.e.b.k=='gbk'&&!o.e.b.br)return gbSheet();if(o.k=='fun')return fgSheet();if(o.k=='won')return wonUse(ls,o);if(o.k=='prb')return prbUse(ls,o);if(ls.w.id=='gx'&&o.k=='bld')return hIn(o.e,{id:[...NET.pe.values()].find(p=>p.by==ls.w.by_)?.id||'-',n:pName(ls.w.by_)});const q=ls,P=q.P,m=q.ms;if(!q||q.scan||q.mine||m.op)return;if(o.poi)return scanPoi(o.poi);if(o.k=='tnt')return o.use();if(o.k=='xev')return q.xe&&q.xe.it==o&&q.xe.use&&q.xe.use(q);if(o.x!=null)P.f=atan2(-(o.x-P.x),-(o.z-P.z));
  if(q.ride&&o.k!='rover')offBuggy(q);if(o.k=='cr')return patC(q,o.c);
- if(o.k=='bld')return useBld(q,o.e);if(o.k=='folk')return talk(q,o.f);if(o.k=='cap')return openCap(q,o);if(o.k=='spec')return openSpec(q,o);if(o.k=='exs')return openEx(q,o);
+ if(o.k=='bld')return useBld(q,o.e);if(o.k=='folk')return talk(q,o.f);if(o.k=='mate')return mtTalk(q,o.o);if(o.k=='cap')return openCap(q,o);if(o.k=='spec')return openSpec(q,o);if(o.k=='exs')return openEx(q,o);
  if(o.k=='gem'||o.k=='item'||o.k=='res'){const n=o.hp?max(1,o.hp-floor(GT('drill')*.8)):0;if(!n){actSet(q.as,'grab');return take(q,o)}if(q.carry)return;q.mine={o,k:0,n,i:0}}
  else if(o.k=='load'){if(q.carry)return;const i=q.it.indexOf(o);q.it.splice(i,1);q.carry=o.m;A.fx('pick',1);m.mk=[m.to]}
  else if(o.k=='dev')openMini(q);

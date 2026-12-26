@@ -40,7 +40,7 @@ function civTick(q,dt){truckStep(q,dt);if(q.fsT>0)fesStep(q,dt);
  const v=vit(q.w,s),cp=capG(s);for(const e of q.bl){if(e.d.pr){e.sr=prodSt(e.b,s,id,v,cp)[0]}if(e.b.k=='frm'){if(!e.cg||e.ck!=(e.b.cr||'let'))cropM(q,e);cropS(q,e)}}
  if(!$('sh').hidden&&shK_=='prod'&&selB&&!selB.b.br){const i=document.querySelector('.rcp>i');if(i)i.style.setProperty('--k',min(1,(selB.b.p||0)/recT(selB.b,id)))}}
 /* biểu tượng trên đầu công trình */
-const civIc=(q,e)=>{const b=e.b;return b.k=='frm'?((b.p||0)>=recT(b,q.w.id)?'r_c':'leaf'):CVU[b.k]?(e.sr=='bad'?'info':b.k=='cul'?'firework':b.k=='sch'?'book':b.k=='mus'?'core':b.k=='mkt'?'box':b.k=='bel'?'note':b.k=='prt'?'down':b.k=='war'?'box':b.k=='lab'?'flask':'tool'):null};
+const civIc=(q,e)=>{const b=e.b;return b.k=='frm'?((b.p||0)>=recT(b,q.w.id)?'r_c':'leaf'):CVU[b.k]?(e.sr=='bad'?'info':b.k=='cul'?'firework':b.k=='sch'?'book':b.k=='mus'?'core':b.k=='mkt'?'box':b.k=='bel'?'note':b.k=='prt'?'down':b.k=='war'?'box':b.k=='lab'?'flask':b.k=='rbs'?'bot':b.k=='aln'?'alie':'tool'):null};
 /* lời nói mang nét từng nơi */
 function cuTalk(q,f){const c=CUL[q.w.id],s=bs_(q.w.id);if(!c||s.st<1)return;const L=[c[3],`Ở đây ai cũng biết làm ${c[1].toLowerCase()}, để mình chỉ cho.`,`Bạn ở lại tới ${c[2]} nhé, vui lắm.`,c[6],`Người ta gọi tụi mình là ${c[0]}.`];if(s.fs&&Date.now()-s.fs<12e5)L.push(`${c[2]} vừa rồi vui quá, mình còn ngân nga mãi.`);if(s.b.some(b=>b.k=='frm'))L.push(`Nông trại đang trồng ${CROP[s.b.find(b=>b.k=='frm').cr||'let'].n.toLowerCase()} đấy.`);const j=jobs(s);if(j>s.pop)L.push('Nhà máy đang thiếu người, dựng thêm nhà là có người tới.');say(L[f.k2=((f.k2??f.i)+1)%L.length],f.n);A.fx('chirp');return 1}
 /* khi vừa dựng xong: gợi ý bước kế tiếp */

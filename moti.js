@@ -33,7 +33,7 @@ function suitGait(r,g,jc,o={}){const b=r.bones,B=n=>b[n].rotation,L1=.3625,L2=.3
   /* chỗ hai bàn chân đang đặt khi đứng: tọa độ thật, để xoay người thì phải nhấc chân bước */
   FT=[0,1].map(i=>({x:0,z:0,a:0,k:1,ox:0,oz:0,x0:0,z0:0,a0:0,set:0}));for(const i of[0,1])b[i].rotation.order='YXZ';for(const i of[2,4])b[i].rotation.order='ZXY';
  return g.userData.gait=C_,(dt,sp,air,jet,scan,mode,gr=9)=>{dt=min(dt,.05);/* người nhỏ hơn thì bước nhiều hơn, bàn chân vẫn bám đúng chỗ */const sc=g.userData.sc||1,GX=g.position.x/sc,GZ=g.position.z/sc,low=sc<1?.2:0;sp/=sc;const lo=clamp(1-gr/9.8,0,.84),t=tU.value,sit=mode=='sit'||mode=='ride',act=g.userData.act,fly=air&&!sit;C_.t=t;C_.dt=dt;
-  const ad=act&&act.d,aw=act?sst(0,1,act.w):0;S.cr=mix(S.cr,ad?(ad.cf?ad.cf(act.t):ad.c||0)*aw:0,min(1,dt*12));S.kn=mix(S.kn,ad&&ad.kn?aw:0,min(1,dt*9));S.sg=mix(S.sg,ad&&ad.sg?aw:0,min(1,dt*9));S.wv=mix(S.wv,scan===2?1:0,min(1,dt*8));if(scan===2)scan=false;const cr=S.cr;
+  const ad=act&&act.d,aw=act?sst(0,1,act.w):0;S.cr=mix(S.cr,ad?(ad.cf?ad.cf(act.t):ad.c||0)*aw:0,min(1,dt*12));S.kn=mix(S.kn,ad&&ad.kn?aw:0,min(1,dt*9));/* cúi người từ khớp hông, chân gần thẳng, mông lùi ra sau giữ thăng bằng */S.hb=mix(S.hb||0,ad&&ad.hb?(ad.hb.call?ad.hb(act.t):ad.hb)*aw:0,min(1,dt*10));S.sg=mix(S.sg,ad&&ad.sg?aw:0,min(1,dt*9));S.wv=mix(S.wv,scan===2?1:0,min(1,dt*8));if(scan===2)scan=false;const cr=S.cr;
   const w0=w;w+=((air||sit||mode=='swim'?0:sst(.03,.5,sp))-w)*min(1,dt*9);if(w<.001)w=0;av+=((fly?1:0)-av)*min(1,dt*(fly?8:13));for(const[q,n]of[['c','carry'],['m','mine']])md[q]+=((mode==n?1:0)-md[q])*min(1,dt*7);md.h+=((scan?1:0)-md.h)*min(1,dt*7);sp_=clamp(sp_+(sit?dt/.78:-dt/.62),0,1);const se=sp_*sp_*(3-2*sp_),sb=sin(PI*sp_);
   if(ly!=null&&dt>0)vy=mix(vy,clamp((g.position.y-ly)/dt,-9,9),min(1,dt*12));ly=g.position.y;
   if(w0<.06&&w>=.06&&sp>.05)/* bước đầu: nhấc ngay chân ở phía sau */ph=.31+(S.sw>0?0:.5);
@@ -48,11 +48,11 @@ function suitGait(r,g,jc,o={}){const b=r.bones,B=n=>b[n].rotation,L1=.3625,L2=.3
   if(still>1&&!S.g&&(gz-=dt)<0){gz=6+rnd()*10;const L=FIDK.filter(k=>(!FID[k][1]||SK.cl)&&k!=S.gl);S.g=S.gl=L[floor(rnd()*L.length)];S.gt=0}if(S.g){S.gt+=dt;if(!still)S.gx=1;S.gw=clamp((S.gw||0)+(S.gx||S.gt>FID[S.g][0]?-dt/.4:dt/.5),0,1);if(S.gw<=0){S.g=null;S.gx=0}}
   const lift=.046+.134*run+.05*lo*rn,cb=cos((ph-be/2)*TAU*2),bob=mix(cb*.02*sst(.2,1.3,sp),-cb*(.03+.028*run+lo*.07),rn);
   const F=[0,1].map(i=>footAt(ph+i*.5,be,T,lift,run));for(const i of[0,1]){if(F[i].st&&!S.ps[i]&&w>.4&&!fly){C_.ev++;C_.ef=i;C_.ft=T/2}S.ps[i]=F[i].st}const hy=mix(-.01-.02*sst(.3,1.5,sp),-.07-.022*run,rn)+bob,ds=F[0].s-F[1].s,df=F[0].f-F[1].f;
-  const py=hy*w+(-.013+(SK.cl?.007:0)+br*.002-abs(S.sw)*.004)*wi+S.y-se*.42-(md.m*.12+cr)*(1-se),px=ds*.034*w*(1-rn*.65)*SK.so+S.sw*.034*wi,pz=-.02+sb*.03+cr*.42*(1-se)*(1-S.kn);
+  const py=hy*w+(-.013+(SK.cl?.015:0)+br*.002-abs(S.sw)*.004)*wi+S.y-se*.42-(md.m*.12+cr)*(1-se),px=ds*.034*w*(1-rn*.65)*SK.so+S.sw*.034*wi,pz=-.02+sb*.03+(cr*.42*(1-S.kn)+S.hb*.3)*(1-se);
   /* hông: phía chân đưa tới trước thì xoay tới, phía không trụ thì hạ thấp */
   const yaw=df*.17*w*(1-.35*rn)+S.tr*.35*wi,rol=ds*.05*w*(1-.5*rn)+S.sw*.05*wh;
-  r.root.position.set(px,0,0);b[0].position.set(0,.93+py,pz);B(0).set(-(.02+.06*run)*w-md.m*.1-sb*.12+S.vl*.35*se,yaw,rol);
-  /* đứng yên: dáng chờ ghi từ người thật, mỗi người một chuỗi khác nhau */let mi=null;if(MO.ok){S.mw=clamp((S.mw||0)+(wh>.9&&!g.userData.calm?dt/.9:-dt/.35),0,1);if(S.mw>0){if(S.ms==null){S.ms=floor(rnd()*7);S.mt=rnd()*20}S.mt+=dt;if(S.mt>70)S.mt=0,S.ms=floor(rnd()*7);mi=moSeq(MOI,S.mt,S.ms);const h=sst(0,1,S.mw)*(1-(S.gw||0));moHip(b,mi,h*(SK.cl?1:.6))}const m=g.userData.mp;if(m){g.userData.mp=null;moHip(b,m.s,m.w,m.k)}}const px_=b[0].position.x,py_=b[0].position.y-.93,pz_=b[0].position.z;E_.set(B(0).x,B(0).y,B(0).z,'YXZ');R_.setFromEuler(E_).conjugate();
+  r.root.position.set(px,0,0);b[0].position.set(0,.93+py,pz);B(0).set(-(.02+.06*run)*w-md.m*.1-sb*.12+S.vl*.35*se-S.hb*(1-se),yaw,rol);
+  /* đứng yên: dáng chờ ghi từ người thật, mỗi người một chuỗi khác nhau */let mi=null;if(MO.ok){S.mw=clamp((S.mw||0)+(wh>.9&&!g.userData.calm?dt/.9:-dt/.35),0,1);if(S.mw>0){if(S.ms==null){S.ms=floor(rnd()*7);S.mt=rnd()*20}S.mt+=dt;if(S.mt>70)S.mt=0,S.ms=floor(rnd()*7);mi=moSeq(MOI,S.mt,S.ms);const h=sst(0,1,S.mw)*(1-(S.gw||0));moHip(b,mi,h*(SK.cl?.72:.5),.62)}const m=g.userData.mp;if(m){g.userData.mp=null;moHip(b,m.s,m.w,m.k)}}const px_=b[0].position.x,py_=b[0].position.y-.93,pz_=b[0].position.z;E_.set(B(0).x,B(0).y,B(0).z,'YXZ');R_.setFromEuler(E_).conjugate();
   const sn=sin(fa),cs=cos(fa),far=hypot(FT[0].x-GX,FT[0].z-GZ)>1.1;
   for(const i of[0,1]){const o=i?-1:1,f=F[i],q=FT[i],gx=o*mix(.155,.105-.03*rn,w),gz_=-.01+.025*w*(1-rn)-f.f;// bàn chân mục tiêu trong hệ gốc
    /* đứng: bàn chân bám đất; lệch quá thì nhấc lên đặt lại */
@@ -80,7 +80,7 @@ function suitGait(r,g,jc,o={}){const b=r.bones,B=n=>b[n].rotation,L1=.3625,L2=.3
   if(md.c>.01)for(const i of[0,1])arm(i,.2,.0+.012*cb*w,-.42,md.c,.75,-.8,.35);
   // đầu giữ hướng nhìn, bù lại lắc của thân
   B(12).set(clamp(.2-(B(1).x-.105)*.62-B(0).x*.35+S.lp-(md.m*.3)+md.h*-.28+sin(idle*.5)*.025*wi,-.42,.42),clamp(-(B(0).y+B(1).y)*.75+S.lk*.8+S.tr*.8,-.85,.85),clamp(-(B(0).z+B(1).z)*.6,-.2,.2));
-  if(mi){const h=sst(0,1,S.mw)*(1-(S.gw||0));moUp(b,mi,h,SK.cl?{h:g.userData.eye?.12:.5}:{b:.6,h:.35,a:0})}
+  if(mi){const h=sst(0,1,S.mw)*(1-(S.gw||0));moUp(b,mi,h,SK.cl?{b:.68,h:g.userData.eye?.1:.4}:{b:.6,h:.35,a:0})}
   if(S.g&&S.gw>0){C_.w=S.gw;FIDP[S.g](C_,sst(0,1,S.gw))}
   if(md.m>.01){/* cúi làm việc bằng hai tay */const j=sin(t*19);arm(0,.06,.06+.012*j,-.42,md.m,.8,-.8,.3);arm(1,.0,.16+.012*j,-.4,md.m,.9,-.6,.2)}
   if(mode=='swim'||g.userData.sw&&g.userData.sw.w>0)swPose(g,C_,dt,mode=='swim');

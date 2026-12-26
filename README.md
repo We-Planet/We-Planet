@@ -60,7 +60,8 @@ Các tệp `.js` nạp theo thứ tự trong `index.html` và dùng chung một 
 | `life.js`, `moti.js`, `mocap.js`, `acts.js`, `fauna.js` | Dáng đi, cử chỉ ghi từ người thật, động tác tay chân, sinh vật |
 | `people.js`, `man.js` | Con người, nét mặt, bàn tay |
 | `solid.js` | Hình khối thật của công trình để không đi xuyên |
-| `dive.js`, `sea.js`, `aqua.js` | Bơi lặn, cá và rạn, công trình dưới nước |
+| `dive.js`, `sea.js`, `deep.js`, `aqua.js` | Bơi lặn, cá và rạn, ba tầng nước theo độ sâu, công trình dưới nước |
+| `mates.js` | Robot phụ việc và người sao sống cùng dân cư, trạm robot, nhà người sao |
 | `tools/` | Mã Blender dựng dáng người và chuyển động |
 | `town.js` | Nhịp sống khu dân cư, trung tâm nghiên cứu, công trình chung |
 | `tech.js` | Trạm thí nghiệm, trạm năng lượng, xưởng công nghiệp, trạm nổi trên hành tinh khí, tàu dò khí quyển |
