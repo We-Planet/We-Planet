@@ -73,7 +73,7 @@ function stageUp(q,n){const un=Object.keys(BD).filter(k=>BD[k].t==n&&(!BD[k].uw|
 /* ---- Đổi giữa trạm nổi và khoang lái ---- */
 async function swap(deck){const w=ls&&ls.w;if(!w||busy)return;busy=1;hush();shClose();bmOff();setAct(null);$('hud').hidden=$('task').hidden=true;$('vig').style.opacity=$('vig').v=0;$('vig').classList.remove('on');$('veil').style.background=veilC(w);A.fx('warp');if(ls.phase=='go'){ls.phase='out';ls.pk=0;await wait(calm?80:800)}await veil(1,600);A.engine(false);warpFx=0;joy.x=joy.y=0;freeLand();ls=surface(w,!!deck);btn.fp=0;lcam.fov=64;lcam.updateProjectionMatrix();mode='land';ui();await reveal(900);busy=0}
 /* trạm nổi: hình khối dựng ở tech.js */
-function deckIn(q){deckG(q);
+function deckIn(q){deckG(q);fiDeck(q);
  const M=MS[q.w.id];q.ms={M,i:min(3,mDone(q.w.id)),c:0,n:1,k:0,mk:[],ob:[],st:null};q.o2=1;q.hz={t:9,on:0,k:'',v:0,o:q.w.id=='k218'?undefined:undefined};q.bombs=[];q.strike=[]}
 /* ---- Màn chờ: chính căn cứ của bạn, hoặc một căn cứ mẫu trên Mặt Trăng ---- */
 const tw=(()=>{const w=store.get('lw');return w&&by[w]&&by[w].land&&!by[w].land.kind&&(store.get('b_'+w)?.b||[]).length?w:'moon'})(),isNew=()=>gdI==0;

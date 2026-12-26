@@ -62,6 +62,7 @@ Các tệp `.js` nạp theo thứ tự trong `index.html` và dùng chung một 
 | `solid.js` | Hình khối thật của công trình để không đi xuyên |
 | `dive.js`, `sea.js`, `deep.js`, `aqua.js` | Bơi lặn, cá và rạn, ba tầng nước theo độ sâu, công trình dưới nước |
 | `mates.js` | Robot phụ việc và người sao sống cùng dân cư, trạm robot, nhà người sao |
+| `fill.js` | Địa hình riêng ở xa chỗ đáp, trạm quan trắc cũ, các khu trên trạm nổi, đồ treo tường và đèn trong nhà; tự nhường chỗ cho công trình |
 | `tools/` | Mã Blender dựng dáng người và chuyển động |
 | `town.js` | Nhịp sống khu dân cư, trung tâm nghiên cứu, công trình chung |
 | `tech.js` | Trạm thí nghiệm, trạm năng lượng, xưởng công nghiệp, trạm nổi trên hành tinh khí, tàu dò khí quyển |
