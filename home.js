@@ -139,7 +139,7 @@ function hSoft(H,dt){const t=tU.value,A_=H.act;let dim=0;for(const e of H.it){if
 function hSide(){const H=ls&&ls.hm,b=$('bb');if(!H)b.hidden=false;b.children[0].innerHTML=ic(H?'brush':'build');b.children[1].textContent=H?'Bày trí':'Xây'}
 let hhK='';function hHud(f){const H=ls&&ls.hm,e=$('hud');if(!H)return;const v=[bd.e,bd.f,bd.c].map(x=>Math.round(x*50)),k=v.join()+gems+(bd.rs>0);if(!f&&k==hhK)return;hhK=k;e.hidden=false;e.innerHTML=[['bed','Sức lực',bd.e],['meal','No bụng',bd.f],['wash','Sạch sẽ',bd.c]].map(([i,n,x])=>`<div class="br_ ${x<.25?'low':x>.75?'ok':''}" style="--k:${x}" role="img" aria-label="${n} ${Math.round(x*100)}%" title="${n}">${ic(i)}</div>`).join('')+`<span class="gm" title="Tinh thể">${ic('gem')}${gems}</span>${lvB()}`;hudK='';$('side').hidden=!!H.ed;$('bb').hidden=!!H.gs}
 function hstep(dt){const q=ls,H=q.hm,P=H.P,r=H.r,t=tU.value,{W,D}=r.R;H.t+=dt;q.o2=min(1,q.o2+dt/3);q.low=0;
- if(q.fxs)q.fxs=q.fxs.filter(f=>{f.step(dt);return f.l>0});
+ if(q.fxs)fxRun(q.fxs,dt);
  // đi lại
  let fx=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0)+joy.x,fz=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0)+joy.y,m=min(1,hypot(fx,fz)),head=null;if(H.ed||busy)m=0;if(m>.05&&H.act&&H.act.stay)hStop(H);if(H.act)m=0;if(m>.05){if(!$('sh').hidden)shClose();if(!$('me').hidden)meClose();H.goal=null;head=q.yaw+atan2(-fx,fz)}else if(H.goal&&!H.act){const G=H.goal;G.t=(G.t||0)+dt;if(!G.p.length||G.t>9){H.goal=null;if(G.door)hOut();else if(G.e)hUse(G.e)}else{const[a,b]=G.p[0];if(hypot(a-P.x,b-P.z)<.17)G.p.shift();else{head=atan2(-(a-P.x),-(b-P.z));m=.72}}}
  const vt=m*(hypot(joy.x,joy.y)>.86||keys.ShiftLeft?3.4:2.4);
