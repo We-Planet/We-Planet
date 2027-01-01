@@ -30,7 +30,7 @@ function lifePick(q,f){const s=bs_(q.w.id);if(q.w.id=='gx'||s.st<1&&s.pop<1)retu
  if(B==5){const r=rnd(),t=any('tel');if(t&&r<.25)return goJob(q,f,t,'eyep',12);const e=any('fir');if(e&&r<.5)return goJob(q,f,e,'warm',14,{lx:(f.i%3-1)*.7});if(r<.7)return pair();return null}
  return rnd()<.2?pair():work()}
 /* một bước của người đang bận việc; trả về [tốc độ, hướng] hoặc null khi xong */
-function lifeStep(q,f,dt){const g=f.gt,dx=g.x-f.x,dz=g.z-f.z,d=hypot(dx,dz);if(!g.on_){g.w=(g.w||0)+dt;if(d>.28&&g.w<34)return[min(d>12?1.75:1.15,.45+d*1.1),atan2(-dx,-dz)];if(d>1.7){f.gt=null;jobEnd(f);f.wt=1;return null}g.on_=1;g.t=0;if(g.k)actSet(f.g,g.k,{T:g.T});if(g.on)g.on(f)}
+function lifeStep(q,f,dt){const g=f.gt,dx=g.x-f.x,dz=g.z-f.z,d=hypot(dx,dz);if(!g.on_){g.w=(g.w||0)+dt;if(d>.28&&g.w<34)return[min(g.cb&&d>3?2.5:d>12?1.75:1.15,.45+d*1.1),atan2(-dx,-dz)];if(d>1.7){f.gt=null;jobEnd(f);f.wt=1;return null}g.on_=1;g.t=0;if(g.k)actSet(f.g,g.k,{T:g.T});if(g.on)g.on(f)}
  if((g.t+=dt)>g.T){f.em=null;if(g.nx){f.gt=g.nx;if(!g.nx.hold)jobEnd(f);else actSet(f.g,'crate',{T:40})}else{f.gt=null;jobEnd(f);f.wt=.6+rnd()*2.6}}
  return[0,atan2(-(g.cx-f.x),-(g.cz-f.z))]}
 const jobTx=(q,f)=>{if(f.st)return f.g.userData.act&&f.g.userData.act.k=='eat'?'đang ăn cơm':'đang ngồi nghỉ';const g=f.gt;if(!g)return'đang đi dạo';if(f.em)return'đang nhảy múa';const k=g.lb||g.k,n=JBN[k]||'đang bận';return(g.on_?'đang ':'đang đi ')+n+(g.e?` ở ${g.e.d.n}`:'')};
