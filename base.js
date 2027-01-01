@@ -10,7 +10,7 @@ const BD={
  o2g:{n:'Máy tách oxy',k:0,c:{met:3,ice:2},t:1,r:1.3,ox:6,pw:-1,d:'Đủ oxy cho 6 người.',ic:'o2'},
  wel:{n:'Giếng băng',k:0,c:{met:3,reg:3},t:1,r:1.6,wa:6,pw:-1,d:'Khoan băng, đun thành nước cho 6 người.',ic:'drop'},
  bea:{n:'Trụ tiếp oxy',k:0,c:{met:2,ice:1},t:1,r:.7,d:'Đặt ở xa để nạp oxy giữa đường.',ic:'pin'},
- grn:{n:'Nhà kính',k:0,c:{sil:4,car:2,ice:1},t:2,r:2.5,fo:6,cm:1,pw:-1,d:'Rau cho 6 người. Ghé hái suất ăn.',v:['Ống dài','Vòm kính'],ic:'leaf'},
+ grn:{n:'Nhà kính',k:0,c:{sil:4,car:2,ice:1},t:2,r:6,fo:6,cm:2,pw:-1,d:'Rau cho 6 người. Vào trong gieo, tưới và hái.',v:['Ống dài','Vòm kính','Mái kính'],ic:'leaf'},
  dom:{n:'Vòm công viên',k:0,c:{sil:12,met:8,reg:10,car:6},t:4,r:5.4,home:10,cm:6,ox:4,pw:-2,d:'Một góc rừng dưới kính. Thêm 10 chỗ ở.',ic:'dome'},
  win:{n:'Tua-bin gió',k:1,c:{met:3,car:1},t:1,r:1,pw:2,air:1,d:'Phát điện ở nơi có gió.',v:['Trục đứng','Ba cánh'],ic:'wind'},
  rtg:{n:'Lò hạt nhân nhỏ',k:1,c:{met:6,car:2},t:1,r:1.2,pw:6,d:'Điện đều cả ngày lẫn đêm, kể cả nơi tối nhất.',ic:'atom'},
@@ -204,7 +204,7 @@ function folkStep(q,dt){const P=q.P,t=tU.value;for(const f of q.fk){if(f.st){fol
 function talk(q,f){if(f.al&&!f.rq)return alTalk(q,f);f.tk=4.5;f.wt=max(f.wt,1);if(!f.g.userData.act)actSet(f.g,'chat',{T:3.4});if(f.rq){const r=f.rq;if(hav(r.k)<r.n){q.trk=r.k;return say(`Cho mình xin ${r.n} ${RES[r.k].toLowerCase()} nhé, mình đang sửa đồ.`,f.n)}pay({[r.k]:r.n});f.rq=null;addGem(3);stat('rq');xp(12);A.fx('ok');heart(q,{x:f.x,y:f.y+.7,z:f.z});const s=bs_(q.w.id);s.lv=(s.lv||0)+1;bsS(q.w.id);return say('Cảm ơn nha! Tặng bạn ít tinh thể mình nhặt được.',f.n)}if(rnd()<.35&&wishAsk(q,f))return;if(rnd()<.6&&cuTalk(q,f))return;say(CHAT[(f.c=(f.c??f.i*3)+1)%CHAT.length],f.n);A.fx('chirp')}
 /* ---- Khởi tạo và nhịp chạy ---- */
 function baseInit(q,demo){const w=q.w,id=w.id;delete BG.pwr0;q.bl=[];q.fk=[];q.up2=0;if(demo){demo.forEach(b=>bPut(q,b));return}const old=!store.get('b_'+id),s=bs_(id);
- if(old&&mDone(id)>0&&!q.l.deck&&!w.co){const pl=(k,a,r)=>{for(let i=0;i<50;i++){const A_=a+(i%2?-1:1)*i*.06,R_=r+(i%6),x=-5+sin(A_)*R_,z=-4-cos(A_)*R_;if(bFit(q,k,x,z)){s.b.push({k,x:+x.toFixed(2),z:+z.toFixed(2),r:.4,t:Date.now()});bPut(q,s.b.at(-1));return}}};pl('sol',-1.3,11);if(mDone(id)>1)pl('hab',.5,12);if(mDone(id)>2)pl('grn',1.1,14);while(s.st<MXS&&goals(w).every(g=>g.ok))s.st++;bsS(id)}else s.b.forEach(b=>BD[b.k]&&bPut(q,b));
+ if(old&&mDone(id)>0&&!q.l.deck&&!w.co){const pl=(k,a,r)=>{for(let i=0;i<50;i++){const A_=a+(i%2?-1:1)*i*.06,R_=r+(i%6),x=-5+sin(A_)*R_,z=-4-cos(A_)*R_;if(bFit(q,k,x,z)){s.b.push({k,x:+x.toFixed(2),z:+z.toFixed(2),r:.4,t:Date.now()});bPut(q,s.b.at(-1));return}}};pl('sol',-1.3,11);if(mDone(id)>1)pl('hab',.5,12);if(mDone(id)>2)pl('grn',1.1,14);while(s.st<MXS&&goals(w).every(g=>g.ok))s.st++;bsS(id)}else{s.b.forEach(b=>BD[b.k]&&bPut(q,b));bGrow(q,s)}
  // dân tới thêm trong lúc vắng mặt
  const v=vit(w,s),el=(Date.now()-s.t)/1000;if(v.cap>s.pop)s.pop=min(v.cap,s.pop+floor(el/150));s.t=Date.now();bsS(id);nodes(q);finds(q);for(let i=0;i<min(npMax(),s.pop);i++){const e=q.bl[(i*3)%max(1,q.bl.length)],a=i*2.4;folkAdd(q,(e?e.b.x:-4)+cos(a)*((e?e.d.r:1)+1),(e?e.b.z:-3)+sin(a)*((e?e.d.r:1)+1))}
  civInit(q);townInit(q);mtInit(q);for(let i=0;i<2&&s.tm;i++)if(CR[s.tm])petAt(q,s.tm);q.ev=150+rnd()*120;q.nx=14;litInit(q)}
@@ -228,7 +228,7 @@ function baseStep(q,dt){const w=q.w,s=bs_(w.id),P=q.P;baseAnim(q,dt);civTick(q,d
 /* dùng một công trình đang đứng cạnh */
 function useBld(q,e){const b=e.b;if(!b.br&&USE[b.k])return useOn(q,e);if(!b.br&&CVU[b.k])return CVU[b.k](q,e);if(b.br){if(!afford({met:1}))return lackMsg({met:1});pay({met:1});b.br=0;bsS(q.w.id);if(q.fix==e)q.fix=null;stat('fix');xp(8);A.fx('ok');sparks(q,V(b.x,b.y+1.2,b.z),'#b7ff9a',26,4,3);addGem(1);hudUp(1);return say('Chạy lại rồi. Tay nghề ghê!')}
  const n=stored(b);if(b.k=='min'&&n){b.t=Date.now();bsS(q.w.id);const L=(RICH[q.w.id]||'met sil car ice').split(' ');addRes(L[0],Math.ceil(n/2));if(n>1)setTimeout(()=>addRes(L[1+floor(rnd()*(L.length-1))],floor(n/2)),250);return}
- if(/grn|usw|ufc/.test(b.k)&&n){b.t=Date.now();bsS(q.w.id);bag.i.meal=(bag.i.meal||0)+n;bagS();A.fx('pick',1);return toast(`${ic('meal')}<b>+${n} ${ITM.meal.n.toLowerCase()}</b>`)}
+ if(/grn|usw|ufc/.test(b.k)&&n){b.t=Date.now();bsS(q.w.id);bag.i.meal=(bag.i.meal||0)+n;bagS();A.fx('pick',1);return toast(`${ic('meal')}<b>+${n} ${ITM.meal.n.toLowerCase()}</b>`),b.k=='grn'?hIn(e):0}
  if(/lab|ulb/.test(b.k)&&n){b.t=Date.now();bsS(q.w.id);addGem(n);A.fx('pick',3);return toast(`${ic('gem')}<b>+${n}</b>`)}
  if(b.k=='fab')return sheet('craft');if(b.k=='trd'){hush();return XS_.trade(q)}if(b.k=='tel')return sheet('bmap');if(isIn(b.k))return hIn(e);bInfo(e)}
 /* dùng đồ trong túi */
