@@ -200,7 +200,7 @@ const gmS=(K,x,z,ry,s=1)=>{/* cánh quang điện nhỏ */const y=1.5*s;seg(K,[x
  o2g(K,n){if(n==1)K.rb(.4,.62,.3,.04,'h',-.78,.5,-.45);else for(const x of[-.3,.3])K.rb(.03,.5,.5,.01,'g',x*2.35,.95,-.25)},
  sol(K,n){n==1?gmB(K,0,.55,0,.42):0}
 },GM_={};
-function growM(g,b,l){const f=GROW[b.k];if(!f)return;const id=b.k+b.u;if(!GM_[id]){const K=kit();for(let i=1;i<=b.u;i++)f(K,i);GM_[id]=K.end()}for(const[m,e]of GM_[id]){const x=new T3.Mesh(e,kmat(m,b.c||0,l,b.f||0));x.castShadow=x.userData.cs=/[wrRbghcTC]/.test(m);x.receiveShadow=!/[lLeQWyND]/.test(m);if(m=='G')x.renderOrder=3;g.add(x)}}
+function growM(g,b,l){const f=GROW[b.k];if(!f)return;const id=b.k+b.u+((b.v||0)>2?'b':'');if(!GM_[id]){const K=kit();const S=HS_=scO(b.k,b.v||0);for(let i=1;i<=b.u;i++)f(K,i);HS_=1;GM_[id]=scK(K,S).end()}for(const[m,e]of GM_[id]){const x=new T3.Mesh(e,kmat(m,b.c||0,l,b.f||0));x.castShadow=x.userData.cs=/[wrRbghcTC]/.test(m);x.receiveShadow=!/[lLeQWyND]/.test(m);if(m=='G')x.renderOrder=3;g.add(x)}}
 for(const k of'lab fab min rtg wst rcy wel pad o2g qry smt fue chp asm prt war gls kil wea'.split(' '))FAR_[k]=1;
 /* ---- Trạm nổi giữa tầng mây ----
    Mọi khối cao nằm ngoài mép sàn, nên không vướng công trình đã xây. az: hướng (0 là phía trước), r: khoảng cách tới tâm sàn. */

@@ -29,7 +29,7 @@ Object.assign(BD,{
 /* kiểu mới cho đồ cũ */
 Object.assign(BD.flg,{v:['Trơn','Ngôi sao','Kẻ sọc']});Object.assign(BD.fir,{v:['Đá quây','Bát sắt']});Object.assign(BD.ben,{v:['Ghế gỗ','Ghế trăng']});Object.assign(BD.pat,{v:['Đá lát','Vạch sáng','Ván gỗ']});Object.assign(BD.plt,{v:['Cây tròn','Xương rồng','Cây hoa']});
 /* nâng cấp công trình: hai bậc, mỗi bậc thêm một nửa công suất */
-const UPB=/^(hab|sol|o2g|wel|grn|win|rtg|min|lab|bat|aqa|inf|dom|eco|tow|fus|trd|bea|qry|kil|frm|war|gls|wea|crf|smt|fue|chp|asm|loc|sch)$/,upC=b=>{const c={},d=BD[b.k].c,n=(b.u||0)+1;for(const k in d)c[k]=Math.ceil(d[k]*(.6+.5*n));return c},uG=b=>[4,10][b.u||0],uM=b=>1+.5*(b.u||0);
+const UPB=/^(hab|sol|o2g|wel|grn|win|rtg|min|lab|bat|aqa|inf|dom|eco|tow|fus|trd|bea|qry|kil|frm|war|gls|wea|crf|smt|fue|chp|asm|loc|sch|blk)$/,upC=b=>{const c={},d=BD[b.k].c,n=(b.u||0)+1;for(const k in d)c[k]=Math.ceil(d[k]*(.6+.5*n));return c},uG=b=>[4,10][b.u||0],uM=b=>1+.5*(b.u||0);
 /* bảng màu và nước sơn mở dần theo cấp chỉ huy */
 const ACN=['Hồng san hô','Xanh trời','Vàng nắng','Xanh lá','Trắng ngà','Cam đất','Tím oải hương','Ngọc lam','Đỏ thắm','Xanh đêm','Vàng chanh','Hồng phấn'],ACL=[1,1,1,1,1,3,5,7,9,11,13,15];
 ACC.push('#d9713f','#9a83d6','#3fb3b0','#b8313f','#34508f','#c9e05a','#f0b3c6');

@@ -75,7 +75,7 @@ const PRE={hab:[['bed',-2.7,-1.75,0,1],['box',-1.55,-2.6,0],['kit',3.05,-1.3,3],
  med:[['bed',-2.7,-1.75,0,4],['bed',-1.2,-1.75,0,4],['snk',3.15,-2.2,3],['sho',2.85,-.7,3],['box',-3.1,.6,1],['pl1',3.05,2.45,0],['lmp',-3.15,2.4,0]],
  lib:[['bks',-3.75,-1.6,1],['bks',-3.75,-.2,1],['bks',-3.75,1.2,1],['bks',2.4,-2.95,0],['dsk',2.4,.6,3],['arm',-1.3,-1.9,0,5],['lmp',-2.1,-2.7,0],['rg1',-.4,.2,0,5],['pl1',3.5,2.6,0]]};
 const FUC={sof:1,arm:3,bean:5,fri:4,box:0,rg1:0,rg2:5,pl3:1,bed:1,pod:4,tel:1,pia:0,kit:4};
-const hNew=b=>({w:b.k=='loc'?LCW[b.v||0]:b.k=='med'?1:b.k=='lib'?6:b.k=='inf'?3:b.k=='tow'?2:0,f:b.k=='loc'?LCF[b.v||0]:b.k=='med'?2:b.k=='lib'?1:0,l:0,it:(b.k=='loc'?[...PRE.loc,LCX[b.v||0]]:PRE[b.k]).map(([k,x,z,r,c])=>({k,x,z,r:r||0,d:1,...(c?{c}:{})})),m:{},i:{}});
+const hNew=b=>({w:b.k=='blk'?BKW[b.v||0]:b.k=='loc'?LCW[b.v||0]:b.k=='med'?1:b.k=='lib'?6:b.k=='inf'?3:b.k=='tow'?2:0,f:b.k=='blk'?BKF[b.v||0]:b.k=='loc'?LCF[b.v||0]:b.k=='med'?2:b.k=='lib'?1:0,l:0,it:(b.k=='loc'?[...PRE.loc,LCX[b.v||0]]:b.k=='blk'?PBK[b.v||0]:PRE[b.k]).map(([k,x,z,r,c])=>({k,x,z,r:r||0,d:1,...(c?{c}:{})})),m:{},i:{}});
 /* chỗ đặt có trống không */
 const fBox=o=>{const d=FU[o.k],q=o.r&1;return[(q?d.d:d.w)/2,(q?d.w:d.d)/2]};
 function fSnap(R_,o){const d=FU[o.k];if(d.wl){const A=[['b',o.z+R_.D/2],['f',R_.D/2-o.z],['l',o.x+R_.W/2],['r',R_.W/2-o.x]].sort((a,b)=>a[1]-b[1]);const w=o.wf||A[0][0];o.r={b:0,l:1,f:2,r:3}[w];if(w=='b'||w=='f'){o.z=(w=='b'?-1:1)*(R_.D/2-d.d/2);o.x=clamp(o.x,-R_.W/2+d.w/2+.05,R_.W/2-d.w/2-.05)}else{o.x=(w=='l'?-1:1)*(R_.W/2-d.d/2);o.z=clamp(o.z,-R_.D/2+d.w/2+.05,R_.D/2-d.w/2-.05)}}else{const[a,b]=fBox(o);o.x=clamp(o.x,-R_.W/2+a+.04,R_.W/2-a-.04);o.z=clamp(o.z,-R_.D/2+b+.04,R_.D/2-b-.04)}o.x=+o.x.toFixed(2);o.z=+o.z.toFixed(2);return o}
