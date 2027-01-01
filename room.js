@@ -60,7 +60,7 @@ const FM={
  clk(K){K.cy(.25,.25,.05,'wk',0,0,.025,PI/2,0,0,36);K.cy(.22,.22,.052,'pw',0,0,.03,PI/2,0,0,36);for(let i=0;i<12;i++)K.bx(.012,i%3?.03:.05,.006,'dk',sin(i*TAU/12)*.185,cos(i*TAU/12)*.185,.058,0,0,-i*TAU/12);return{clock:1}},
  tro(K){K.bx(1.08,.035,.22,'wk',0,-.2,.11);for(const s of[-1,1])K.bx(.03,.14,.18,'br',s*.4,-.29,.09);return{gems:1}},
  vin(K){K.la([[0,-.05],[.09,-.05],[.14,.02],[.15,.1],[.13,.1],[0,.08]],'pt',0,0,.17,24);for(const s of[-1,1])K.cy(.004,.004,.36,'br',s*.07,.27,.12,.2,0,s*.38,5);leafy(K,7,.22,'lg',0,.08,.17,.9,.6);for(let i=0;i<11;i++){const a=i*TAU/11+.2,n=4+i*7%4,q=j=>{const t=j/n;return[sin(a+t*.35*(i%2?1:-1))*(.135+.05*sin(t*2.6)),.095+.02*sin(t*9)*(1-t)-t*n*.072,.17+cos(a+t*.35*(i%2?1:-1))*(.135+.05*sin(t*2.6))]};K.ad(new T3.TubeGeometry(new T3.CatmullRomCurve3([0,.3,.6,.85,1].map(t=>V(...q(t*n)))),12,.0035,5),'lf');for(let j=0;j<n;j++)for(const s of[-1,1]){const p=q(j+.5+s*.22),k=.075*(1-.4*j/n)*(.85+.3*H2(i,j));K.ad(ivyG(k*.85,k),(i+j)%3?'lf':'lg',p[0],p[1],p[2],0,a+s*.85,0)}}}};
-const FG={},fGeo=k=>FG[k]||(FG[k]=(()=>{const K=kit(),o=FM[k](K)||{};return{...o,P:K.end()}})());
+const FG={},fGeo=k=>fGeo_(k);let fGeo_=k=>FG[k]||(FG[k]=(()=>{const K=kit(),o=FM[k](K)||{};return{...o,P:K.end()}})());
 HM.sc0=0;
 /* dựng một món đồ */
 function fMesh(k,c=0,gh_){const o=fGeo(k),g=new T3.Group();for(const[m,e]of o.P){const mt_=gh_||(m=='sc'?scrM():m=='shd'?shdM():hmat(m,c)),x=new T3.Mesh(e,mt_);if(!gh_){x.castShadow=!/^(gl|wa|em|pk|cy|sc|shd)$/.test(m)&&!FU[k].fl;x.receiveShadow=!/^(em|pk|cy|sc)$/.test(m);if(m=='gl')x.renderOrder=3;if(m=='wa')x.renderOrder=2}g.add(x)}g.userData={mv:[],o};return g}
